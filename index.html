@@ -51,6 +51,10 @@ html{scroll-behavior:smooth}
 .g{display:grid;gap:18px 22px;padding-top:20px}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .span2{grid-column:span 2}
+.full{grid-column:1/-1}
+.fields .note.full{margin:0}
+#saved{display:block;margin-top:2px;font-weight:700;color:var(--pri-t)}
+#saved:empty{display:none}
 .fld label{margin:0 0 6px}
 .chap h2 small{margin-left:auto;font-size:12.5px;font-weight:400;letter-spacing:.02em;color:var(--muted)}
 .c-out{display:flex;flex-direction:column}.c-out .fields{flex:1;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto auto 1fr}
@@ -136,6 +140,7 @@ option{color:#1d2623;background:#fff}
   <section class="chap c-brand">
     <h2><b>I</b>品牌<small>只需填寫一次，系統會在此裝置記住</small></h2>
     <div class="fields g g3">
+      <p class="note full">💡 品牌資料<b>只需輸入一次</b>，關閉視窗後仍會保留記憶，下次開啟不用重填。<span id="saved"></span></p>
       <div class="fld"><label for="school">補習班名稱與地區</label><input type="text" id="school" placeholder="例：星橋電腦補習班・台中"></div>
       <div class="fld"><label for="courses">課程清單</label><input type="text" id="courses" placeholder="例：AI 應用班、Excel 進階班、Python 入門班"></div>
       <div class="fld"><label for="cta">轉換行動</label><input type="text" id="cta" placeholder="例：加 LINE 領免費 AI 體驗課 @xxxx"></div>
@@ -227,7 +232,7 @@ option{color:#1d2623;background:#fff}
   $("theme").addEventListener("click",function(){var i=TH.findIndex(function(x){return x[0]===cur});applyTheme(TH[(i+1)%TH.length][0]);try{if(store)store.setItem("atelier-theme",cur)}catch(e){}});
   var brand=["school","courses","usp","cta","tone"];
   function v(i){return $(i).value.trim()}
-  function saveBrand(){try{if(store){var o={};brand.forEach(function(i){o[i]=$(i).value});store.setItem("atelier-brand",JSON.stringify(o))}}catch(e){}}
+  function saveBrand(){try{if(store){var o={};brand.forEach(function(i){o[i]=$(i).value});store.setItem("atelier-brand",JSON.stringify(o));$("saved").textContent="✓ 已自動儲存";return}}catch(e){}$("saved").textContent="⚠ 此環境無法儲存，請下載檔案後用一般瀏覽器開啟"}
   try{if(store){var s=store.getItem("atelier-brand");if(s){var o=JSON.parse(s);brand.forEach(function(i){if(o[i]!=null)$(i).value=o[i]})}}}catch(e){}
 
   var modes={
