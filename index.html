@@ -3,336 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>招生內容工作台｜Professional</title>
+<title>進入招生內容工作台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root,[data-theme="red"]{--pri:#d8232a;--pri-d:#a8141b;--pri-t:#c01a21;--on-pri:#fff;--field:#fff6f8;--tint:#fdeceb;--bg:#f5f1f0;--card:#fff;--line:#e6dbd9;--ink:#241b1c;--muted:#6f6263;--ok:#2a5fa8;--bad:#c01a21;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-[data-theme="blue"]{--field:#edf3fd;--pri:#0f52ba;--pri-d:#0b3d8f;--pri-t:#0d47a1;--tint:#e8effb;--bg:#eef2f8;--line:#d8e0ee;--ink:#17202e;--muted:#5d6a80;--bad:#c01a21}
-[data-theme="purple"]{--field:#f5effb;--pri:#6f3fa8;--pri-d:#532d82;--pri-t:#5e3593;--tint:#f1ebf9;--bg:#f3f0f6;--line:#e0d9ea;--ink:#211a2c;--muted:#6b6379;--bad:#c01a21}
-[data-theme="green"]{--field:#f3faf6;--pri:#00704a;--pri-d:#00573a;--pri-t:#006241;--tint:#e6f3ed;--bg:#f1f5f2;--line:#d9e4dd;--ink:#142019;--muted:#5e6e64;--bad:#c01a21}
-[data-theme="hermes"]{--field:#fff8f2;--pri:#f37021;--pri-d:#d85a0c;--pri-t:#a8420a;--on-pri:#2b1608;--tint:#fff0e4;--bg:#faf5f0;--line:#ecded0;--ink:#2a1c12;--muted:#75665a;--bad:#c01a21}
-@media (prefers-color-scheme:dark){
-:root,[data-theme="red"]{--pri:#e03a40;--pri-d:#9d1a20;--pri-t:#ff8d92;--on-pri:#fff;--field:#261a1c;--tint:#2d1a1c;--bg:#140e0f;--card:#1d1415;--line:#372628;--ink:#f4ebea;--muted:#a99b9c;--ok:#8fb5ff;--bad:#ff8d92}
-[data-theme="blue"]{--field:#172338;--pri:#3d7be0;--pri-d:#1f4f9f;--pri-t:#8fb5ff;--tint:#16233b;--bg:#0d121b;--card:#141b28;--line:#263248;--ink:#e9eef8;--muted:#95a3bb;--bad:#ff8d92}
-[data-theme="purple"]{--field:#231a33;--pri:#8a5cc4;--pri-d:#5a3590;--pri-t:#c7a6ff;--tint:#231a33;--bg:#120e19;--card:#1a1424;--line:#31274a;--ink:#efeaf7;--muted:#a197b5;--bad:#ff8d92}
-[data-theme="green"]{--field:#14261d;--pri:#1e9a6c;--pri-d:#0b5a3f;--pri-t:#6fd6aa;--tint:#12261d;--bg:#0b130f;--card:#121c16;--line:#233629;--ink:#e8f1ec;--muted:#92a69a;--bad:#ff8d92}
-[data-theme="hermes"]{--field:#2a1c12;--pri:#ff8340;--pri-d:#e06a1d;--pri-t:#ffa06a;--on-pri:#2b1608;--tint:#2c1c10;--bg:#14100b;--card:#1d1610;--line:#3b2d20;--ink:#f5ece2;--muted:#aa9d90;--bad:#ff8d92}}
-*{box-sizing:border-box}
+:root{--bg:#f5f1f0;--card:#fff;--ink:#241b1c;--muted:#6f6263;--line:#e6dbd9;--pri:#d8232a;--pri-d:#a8141b;--tint:#fdeceb;--ok:#2a5fa8;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140e0f;--card:#1d1415;--ink:#f4ebea;--muted:#a99b9c;--line:#372628;--pri:#e03a40;--pri-d:#9d1a20;--tint:#2d1a1c;--ok:#8fb5ff}}
+:root[data-theme="dark"]{--bg:#140e0f;--card:#1d1415;--ink:#f4ebea;--muted:#a99b9c;--line:#372628;--pri:#e03a40;--pri-d:#9d1a20;--tint:#2d1a1c;--ok:#8fb5ff}
+*,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px);transition:background .25s}
-.bar{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--pri-d) 0%,var(--pri) 100%);color:var(--on-pri);padding:env(safe-area-inset-top,0px) 0 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%)}
-.bar::before{content:"";position:absolute;right:-90px;top:-130px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--on-pri) 24%,transparent),color-mix(in srgb,var(--on-pri) 3%,transparent) 70%)}
-.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 24px,color-mix(in srgb,var(--on-pri) 6%,transparent) 24px 25px);pointer-events:none}
-.ring{position:absolute;right:16%;bottom:-56px;width:160px;height:160px;border-radius:50%;border:2px solid color-mix(in srgb,var(--on-pri) 28%,transparent);z-index:0}
-.ring::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--on-pri) 30%,transparent)}
-.bar-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 24px 50px;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:3px 12px;border:1px solid color-mix(in srgb,var(--on-pri) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--on-pri) 10%,transparent);font-size:11px;letter-spacing:.26em;font-weight:700}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--on-pri)}
-.bar h1{margin:10px 0 8px;line-height:1.15;font-weight:900;white-space:nowrap}
-.bar h1 .l{display:block;font-size:clamp(13px,1.5vw,15px);font-weight:500;letter-spacing:.5em;opacity:.92;margin-bottom:4px}
-.bar h1 .b{position:relative;isolation:isolate;display:inline-block;font-size:clamp(24px,5.2vw,40px);letter-spacing:.08em}
-.bar h1 .b::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.07em;height:.15em;border-radius:4px;background:color-mix(in srgb,var(--on-pri) 32%,transparent);z-index:-1}
-.bar p{margin:0;font-size:13.5px;opacity:.92;white-space:nowrap}
-@media (max-width:560px){.bar p{white-space:normal}}
-.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.steps span{display:flex;align-items:center;gap:9px;padding:4px 12px 4px 5px;border-radius:999px;background:color-mix(in srgb,var(--on-pri) 12%,transparent);border:1px solid color-mix(in srgb,var(--on-pri) 26%,transparent);font-size:12.5px;font-weight:500}
-.steps b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--on-pri);color:var(--pri-d);font-size:11px;font-weight:700}
-.theme{align-self:flex-start;margin-top:2px;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--on-pri) 14%,transparent);color:var(--on-pri);border:1px solid color-mix(in srgb,var(--on-pri) 55%,transparent);border-radius:999px;padding:7px 16px 7px 12px;font:700 13px var(--sans);letter-spacing:.1em;cursor:pointer;transition:background .2s}
-.theme:hover{background:color-mix(in srgb,var(--on-pri) 26%,transparent)}
-.dots{display:flex;gap:6px}
-.dots i{width:16px;height:16px;border-radius:50%;border:2px solid color-mix(in srgb,var(--on-pri) 55%,transparent);opacity:.75}
-.dots i:nth-child(1){background:#d8232a}.dots i:nth-child(2){background:#6f3fa8}.dots i:nth-child(3){background:#0f52ba}.dots i:nth-child(4){background:#00704a}.dots i:nth-child(5){background:#f37021}
-.dots i.on{opacity:1;border-color:var(--on-pri);box-shadow:0 0 0 2px color-mix(in srgb,var(--on-pri) 35%,transparent)}
-.wrap{max-width:1180px;margin:-10px auto 0;padding:0 24px 28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
-.c-brand,.sheet{grid-column:1/-1}.c-task{grid-column:span 7}.c-out{grid-column:span 5}
-html{scroll-behavior:smooth}
-.g{display:grid;gap:18px 22px;padding-top:20px}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.span2{grid-column:span 2}
-.full{grid-column:1/-1}
-.fields .note.full{margin:0}
-#saved{display:block;margin-top:2px;font-weight:700;color:var(--pri-t)}
-#saved:empty{display:none}
-.fld label{margin:0 0 6px}
-.chap h2 small{margin-left:auto;font-size:12.5px;font-weight:400;letter-spacing:.02em;color:var(--muted)}
-.c-out{display:flex;flex-direction:column}.c-out .fields{flex:1;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto auto 1fr}
-.c-out .cta{align-self:end}
-.c-out .hint{margin:0;font-size:12.5px;color:var(--muted)}
-a.btn{display:block;text-decoration:none;text-align:center;padding:13px 22px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:900px){.c-task,.c-out{grid-column:1/-1}.g3,.g2{grid-template-columns:1fr}.span2{grid-column:auto}.chap h2 small{display:none}.wrap{padding:20px 14px 24px}.bar-in{padding:18px 16px 44px}}
-.chap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -16px rgba(0,0,0,.25)}
-.chap h2{display:flex;align-items:center;gap:12px;margin:0;padding:14px 20px;background:var(--tint);border-bottom:1px solid var(--line);border-left:6px solid var(--pri);font-size:18px;font-weight:700;letter-spacing:.1em;color:var(--pri-t)}
-.chap h2 b{display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;background:var(--pri);color:var(--on-pri);border-radius:6px;font-size:14px;letter-spacing:0}
-.chap .sub{margin:14px 20px 0;color:var(--muted);font-size:13px}
-.fields{margin:0 20px 22px}
-@media (max-width:520px){.chap .sub{margin:12px 16px 0}.fields{margin:0 16px 20px}}
-label{display:block;margin:16px 0 5px;font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:700}
-input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px;transition:border-color .2s,box-shadow .2s}
-::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
-textarea{resize:vertical;min-height:70px;line-height:1.65}
-input:hover,select:hover,textarea:hover{border-color:var(--pri)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent)}
-:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-option{color:#1d2623;background:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chips label{margin:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 14px;cursor:pointer;font-size:14px;letter-spacing:.04em;color:var(--ink);font-weight:500;transition:all .2s}
-.chips label:hover{border-color:var(--pri)}
-.chips input{accent-color:var(--pri)}
-.chips label:has(input:checked){border-color:var(--pri);background:var(--tint);color:var(--pri-t);font-weight:700}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:520px){.two{grid-template-columns:1fr}}
-.sheet{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 36px -20px rgba(0,0,0,.35)}
-@media (max-width:900px){.sheet{position:static}}
-.tabs{display:flex;gap:4px;padding:0 12px;background:var(--pri-d)}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:color-mix(in srgb,var(--on-pri) 72%,transparent);font:700 14px var(--sans);letter-spacing:.12em;padding:14px 12px 11px;cursor:pointer}
-.tabs button:hover{color:var(--on-pri)}
-.tabs button[aria-selected=true]{color:var(--on-pri);border-color:var(--on-pri);background:color-mix(in srgb,var(--on-pri) 10%,transparent)}
-.panel{padding:20px 22px 22px}
-.panel[hidden]{display:none}
-#prompt{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.85;max-height:58vh;overflow:auto;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
-#paste{width:100%;min-height:230px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:14px;font:inherit;font-size:14.5px;line-height:1.8;resize:vertical}
-#paste:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.btn{font:700 14px var(--sans);letter-spacing:.1em;padding:11px 22px;border:1px solid var(--pri);background:transparent;color:var(--pri-t);border-radius:6px;cursor:pointer;transition:all .2s}
-.btn:hover{background:var(--tint)}
-.btn.main{background:var(--pri);color:var(--on-pri)}
-.btn.main:hover{background:var(--pri-d)}
-.btn.sm{padding:6px 12px;font-size:12px}
-#msg,#msg2{font-size:13px;color:var(--ok);font-weight:500}
-#msg.err,#msg2.err{color:var(--bad)}
-#count{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:12.5px}
-.lim{border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted);background:var(--bg)}
-.lim.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
-.lim.over{color:var(--bad);border-color:var(--bad);font-weight:700}
-.note{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.7;padding:10px 12px;background:var(--tint);border-left:3px solid var(--pri);border-radius:0 6px 6px 0}
-#hist{list-style:none;margin:0;padding:0;max-height:52vh;overflow:auto}
-#hist li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-bottom:8px;background:var(--bg)}
-#hist .t{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--ink);font:700 15px var(--sans);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
-#hist small{display:block;color:var(--muted);font-size:12px;font-weight:400}
-.empty{color:var(--muted);font-size:14px;padding:6px 0}
-.aiwrap{max-width:1180px;margin:0 auto;padding:0 24px 48px}
-@media (max-width:900px){.aiwrap{padding:0 14px 40px}}
-.aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
-.aibtn{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.04em;transition:all .2s}
-.aibtn:hover{border-color:var(--pri);transform:translateY(-2px);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--pri) 55%,transparent)}
-.aibtn .ico{width:26px;height:26px;flex:none}
-.aiwrap .note{margin-top:18px}
-.foot{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.14em;padding:0 20px 40px}
-@media (max-width:900px){.c-out .fields{grid-template-columns:1fr;grid-template-rows:none}.c-out .cta{align-self:auto}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(120deg,var(--pri-d),var(--pri));clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%);padding:46px 20px 112px}
+.hero::before{content:"";position:absolute;right:-100px;top:-150px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.26),rgba(255,255,255,.03) 70%)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 24px,rgba(255,255,255,.06) 24px 25px)}
+.hero>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:4px 14px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.12);font-size:11px;letter-spacing:.28em;font-weight:700}
+.pill i{width:7px;height:7px;border-radius:50%;background:#fff}
+h1{margin:16px 0 8px;font-size:clamp(28px,6vw,46px);line-height:1.15;font-weight:900;letter-spacing:.1em}
+.hero p{margin:0;font-size:15px;opacity:.92}
+main{max-width:900px;margin:-72px auto 0;padding:0 18px 40px;position:relative;z-index:2}
+.card{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 2px 4px rgba(0,0,0,.04),0 30px 60px -28px rgba(80,10,15,.4);overflow:hidden;position:relative}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--pri-d),var(--pri),var(--pri-d))}
+.side{padding:42px 36px 36px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tag{font-size:12px;letter-spacing:.3em;font-weight:700;color:var(--pri);margin-bottom:4px}
+.side h2{margin:0 0 20px;font-size:20px;font-weight:700;letter-spacing:.1em}
+.frame{position:relative;width:min(100%,236px);aspect-ratio:1;padding:18px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 34px -18px rgba(0,0,0,.45)}
+.qr{display:block;width:100%;height:100%}
+.frame i{position:absolute;width:26px;height:26px;border:3px solid var(--pri);border-radius:6px}
+.frame i:nth-of-type(1){left:-6px;top:-6px;border-right:0;border-bottom:0}
+.frame i:nth-of-type(2){right:-6px;top:-6px;border-left:0;border-bottom:0}
+.frame i:nth-of-type(3){left:-6px;bottom:-6px;border-right:0;border-top:0}
+.frame i:nth-of-type(4){right:-6px;bottom:-6px;border-left:0;border-top:0}
+.scan{position:absolute;left:12px;right:12px;height:2px;top:14px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--pri),transparent);box-shadow:0 0 12px var(--pri);animation:scan 3s ease-in-out infinite}
+@keyframes scan{0%,100%{top:14px;opacity:.2}50%{top:calc(100% - 16px);opacity:1}}
+.hint{margin:22px 0 0;font-size:13.5px;color:var(--muted)}
+.or{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 0}
+.or::before,.or::after{content:"";flex:1;width:1px;background:var(--line)}
+.or span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:13px;font-weight:700}
+.enter{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin-top:6px;padding:18px 20px 18px 26px;border-radius:14px;color:#fff;text-decoration:none;font-size:19px;font-weight:700;letter-spacing:.14em;background:linear-gradient(120deg,var(--pri-d),var(--pri));box-shadow:0 16px 28px -14px var(--pri);transition:transform .25s,box-shadow .25s}
+.enter::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .6s}
+.enter:hover{transform:translateY(-2px);box-shadow:0 22px 34px -14px var(--pri)}
+.enter:hover::after{left:110%}
+.enter svg{width:36px;height:36px;padding:8px;border-radius:50%;background:rgba(255,255,255,.2);flex:none}
+.copy{width:100%;margin-top:12px;padding:13px 20px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 14px var(--sans);letter-spacing:.12em;cursor:pointer;transition:all .2s}
+.copy:hover{border-color:var(--pri);color:var(--pri)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.ticks{list-style:none;margin:22px 0 0;padding:0;font-size:13.5px;color:var(--muted);text-align:left}
+.ticks li{display:flex;gap:9px;align-items:center;margin-top:7px}
+.ticks li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.4l2.3 2.3 4.7-5' fill='none' stroke='%23d8232a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#msg{min-height:22px;margin-top:8px;font-size:13px;font-weight:700;color:var(--ok)}
+.foot{text-align:center;margin-top:26px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+@media (max-width:720px){.card{grid-template-columns:1fr}.or{flex-direction:row;padding:0 30px}.or::before,.or::after{width:auto;height:1px}.side{padding:34px 22px 30px}.hero{padding:38px 18px 104px}}
+@media (prefers-reduced-motion:reduce){.scan{animation:none;top:50%}.enter,.enter::after{transition:none}}
 </style>
 </head>
 <body>
-<header class="bar"><span class="ring" aria-hidden="true"></span><div class="bar-in">
-  <div>
-    <span class="pill"><i></i>PROFESSIONAL EDITION</span>
-    <h1><span class="b">招生內容工作台</span></h1>
-    <p>填寫品牌與任務，即時產生提示詞，複製後交給任何 AI。</p>
-    <div class="steps"><span><b>1</b>填寫品牌</span><span><b>2</b>選任務與成品</span><span><b>3</b>複製提示詞</span></div>
+<header class="hero">
+  <span class="pill"><i></i>PROFESSIONAL EDITION</span>
+  <h1>招生內容工作台</h1>
+  <p>一鍵產生爆款文案、短影音腳本與私訊話術</p>
+</header>
+<main>
+  <div class="card">
+    <section class="side" aria-label="掃描進入">
+      <div class="tag">SCAN</div>
+      <h2>手機掃描進入</h2>
+      <div class="frame"><svg class="qr" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="掃描即可開啟招生內容工作台"><path fill="#1d1415" d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM8,0H9V1H8zM9,0H10V1H9zM10,0H11V1H10zM11,0H12V1H11zM12,0H13V1H12zM19,0H20V1H19zM20,0H21V1H20zM21,0H22V1H21zM22,0H23V1H22zM24,0H25V1H24zM25,0H26V1H25zM30,0H31V1H30zM31,0H32V1H31zM32,0H33V1H32zM33,0H34V1H33zM34,0H35V1H34zM35,0H36V1H35zM36,0H37V1H36zM0,1H1V2H0zM6,1H7V2H6zM9,1H10V2H9zM11,1H12V2H11zM12,1H13V2H12zM27,1H28V2H27zM30,1H31V2H30zM36,1H37V2H36zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM11,2H12V3H11zM13,2H14V3H13zM14,2H15V3H14zM16,2H17V3H16zM17,2H18V3H17zM18,2H19V3H18zM19,2H20V3H19zM21,2H22V3H21zM24,2H25V3H24zM26,2H27V3H26zM28,2H29V3H28zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM36,2H37V3H36zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM10,3H11V4H10zM14,3H15V4H14zM15,3H16V4H15zM17,3H18V4H17zM18,3H19V4H18zM20,3H21V4H20zM24,3H25V4H24zM25,3H26V4H25zM26,3H27V4H26zM30,3H31V4H30zM32,3H33V4H32zM33,3H34V4H33zM34,3H35V4H34zM36,3H37V4H36zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM8,4H9V5H8zM9,4H10V5H9zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM18,4H19V5H18zM19,4H20V5H19zM20,4H21V5H20zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM30,4H31V5H30zM32,4H33V5H32zM33,4H34V5H33zM34,4H35V5H34zM36,4H37V5H36zM0,5H1V6H0zM6,5H7V6H6zM8,5H9V6H8zM9,5H10V6H9zM10,5H11V6H10zM11,5H12V6H11zM12,5H13V6H12zM14,5H15V6H14zM15,5H16V6H15zM17,5H18V6H17zM21,5H22V6H21zM27,5H28V6H27zM28,5H29V6H28zM30,5H31V6H30zM36,5H37V6H36zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM20,6H21V7H20zM22,6H23V7H22zM24,6H25V7H24zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM33,6H34V7H33zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM9,7H10V8H9zM10,7H11V8H10zM13,7H14V8H13zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM26,7H27V8H26zM28,7H29V8H28zM1,8H2V9H1zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM11,8H12V9H11zM12,8H13V9H12zM14,8H15V9H14zM15,8H16V9H15zM16,8H17V9H16zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM31,8H32V9H31zM32,8H33V9H32zM36,8H37V9H36zM0,9H1V10H0zM1,9H2V10H1zM2,9H3V10H2zM3,9H4V10H3zM4,9H5V10H4zM9,9H10V10H9zM12,9H13V10H12zM14,9H15V10H14zM15,9H16V10H15zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM19,9H20V10H19zM22,9H23V10H22zM23,9H24V10H23zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM30,9H31V10H30zM2,10H3V11H2zM3,10H4V11H3zM4,10H5V11H4zM6,10H7V11H6zM7,10H8V11H7zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM18,10H19V11H18zM21,10H22V11H21zM22,10H23V11H22zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM33,10H34V11H33zM35,10H36V11H35zM36,10H37V11H36zM4,11H5V12H4zM5,11H6V12H5zM7,11H8V12H7zM8,11H9V12H8zM10,11H11V12H10zM12,11H13V12H12zM13,11H14V12H13zM15,11H16V12H15zM17,11H18V12H17zM18,11H19V12H18zM21,11H22V12H21zM22,11H23V12H22zM26,11H27V12H26zM28,11H29V12H28zM30,11H31V12H30zM31,11H32V12H31zM32,11H33V12H32zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM14,12H15V13H14zM20,12H21V13H20zM22,12H23V13H22zM25,12H26V13H25zM26,12H27V13H26zM29,12H30V13H29zM30,12H31V13H30zM31,12H32V13H31zM32,12H33V13H32zM33,12H34V13H33zM34,12H35V13H34zM35,12H36V13H35zM0,13H1V14H0zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM15,13H16V14H15zM17,13H18V14H17zM18,13H19V14H18zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM28,13H29V14H28zM29,13H30V14H29zM31,13H32V14H31zM33,13H34V14H33zM34,13H35V14H34zM35,13H36V14H35zM2,14H3V15H2zM5,14H6V15H5zM6,14H7V15H6zM11,14H12V15H11zM12,14H13V15H12zM14,14H15V15H14zM15,14H16V15H15zM18,14H19V15H18zM22,14H23V15H22zM25,14H26V15H25zM26,14H27V15H26zM27,14H28V15H27zM28,14H29V15H28zM29,14H30V15H29zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM36,14H37V15H36zM1,15H2V16H1zM3,15H4V16H3zM12,15H13V16H12zM17,15H18V16H17zM18,15H19V16H18zM19,15H20V16H19zM20,15H21V16H20zM23,15H24V16H23zM24,15H25V16H24zM27,15H28V16H27zM29,15H30V16H29zM31,15H32V16H31zM32,15H33V16H32zM35,15H36V16H35zM36,15H37V16H36zM6,16H7V17H6zM10,16H11V17H10zM11,16H12V17H11zM14,16H15V17H14zM17,16H18V17H17zM19,16H20V17H19zM21,16H22V17H21zM22,16H23V17H22zM24,16H25V17H24zM25,16H26V17H25zM26,16H27V17H26zM27,16H28V17H27zM29,16H30V17H29zM30,16H31V17H30zM32,16H33V17H32zM34,16H35V17H34zM2,17H3V18H2zM5,17H6V18H5zM14,17H15V18H14zM18,17H19V18H18zM19,17H20V18H19zM21,17H22V18H21zM25,17H26V18H25zM28,17H29V18H28zM31,17H32V18H31zM0,18H1V19H0zM5,18H6V19H5zM6,18H7V19H6zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM18,18H19V19H18zM21,18H22V19H21zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM26,18H27V19H26zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM30,18H31V19H30zM31,18H32V19H31zM33,18H34V19H33zM34,18H35V19H34zM35,18H36V19H35zM36,18H37V19H36zM2,19H3V20H2zM3,19H4V20H3zM5,19H6V20H5zM8,19H9V20H8zM9,19H10V20H9zM11,19H12V20H11zM13,19H14V20H13zM17,19H18V20H17zM18,19H19V20H18zM20,19H21V20H20zM21,19H22V20H21zM22,19H23V20H22zM23,19H24V20H23zM27,19H28V20H27zM28,19H29V20H28zM30,19H31V20H30zM31,19H32V20H31zM32,19H33V20H32zM33,19H34V20H33zM35,19H36V20H35zM36,19H37V20H36zM1,20H2V21H1zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM6,20H7V21H6zM9,20H10V21H9zM13,20H14V21H13zM17,20H18V21H17zM19,20H20V21H19zM20,20H21V21H20zM23,20H24V21H23zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM27,20H28V21H27zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM32,20H33V21H32zM34,20H35V21H34zM36,20H37V21H36zM0,21H1V22H0zM1,21H2V22H1zM4,21H5V22H4zM7,21H8V22H7zM11,21H12V22H11zM14,21H15V22H14zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM25,21H26V22H25zM29,21H30V22H29zM31,21H32V22H31zM33,21H34V22H33zM34,21H35V22H34zM35,21H36V22H35zM1,22H2V23H1zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM11,22H12V23H11zM13,22H14V23H13zM14,22H15V23H14zM15,22H16V23H15zM18,22H19V23H18zM19,22H20V23H19zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM35,22H36V23H35zM36,22H37V23H36zM0,23H1V24H0zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM5,23H6V24H5zM9,23H10V24H9zM10,23H11V24H10zM11,23H12V24H11zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM25,23H26V24H25zM31,23H32V24H31zM0,24H1V25H0zM1,24H2V25H1zM2,24H3V25H2zM3,24H4V25H3zM6,24H7V25H6zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM12,24H13V25H12zM13,24H14V25H13zM19,24H20V25H19zM22,24H23V25H22zM23,24H24V25H23zM26,24H27V25H26zM28,24H29V25H28zM29,24H30V25H29zM32,24H33V25H32zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM0,25H1V26H0zM2,25H3V26H2zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM8,25H9V26H8zM9,25H10V26H9zM11,25H12V26H11zM12,25H13V26H12zM13,25H14V26H13zM17,25H18V26H17zM18,25H19V26H18zM21,25H22V26H21zM23,25H24V26H23zM27,25H28V26H27zM30,25H31V26H30zM0,26H1V27H0zM2,26H3V27H2zM5,26H6V27H5zM6,26H7V27H6zM8,26H9V27H8zM9,26H10V27H9zM13,26H14V27H13zM14,26H15V27H14zM15,26H16V27H15zM18,26H19V27H18zM19,26H20V27H19zM20,26H21V27H20zM27,26H28V27H27zM28,26H29V27H28zM30,26H31V27H30zM32,26H33V27H32zM36,26H37V27H36zM0,27H1V28H0zM3,27H4V28H3zM5,27H6V28H5zM7,27H8V28H7zM9,27H10V28H9zM13,27H14V28H13zM16,27H17V28H16zM17,27H18V28H17zM18,27H19V28H18zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM24,27H25V28H24zM26,27H27V28H26zM27,27H28V28H27zM29,27H30V28H29zM0,28H1V29H0zM4,28H5V29H4zM6,28H7V29H6zM7,28H8V29H7zM10,28H11V29H10zM11,28H12V29H11zM12,28H13V29H12zM13,28H14V29H13zM16,28H17V29H16zM17,28H18V29H17zM18,28H19V29H18zM19,28H20V29H19zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM27,28H28V29H27zM28,28H29V29H28zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM34,28H35V29H34zM36,28H37V29H36zM8,29H9V30H8zM9,29H10V30H9zM12,29H13V30H12zM13,29H14V30H13zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM17,29H18V30H17zM21,29H22V30H21zM23,29H24V30H23zM24,29H25V30H24zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM32,29H33V30H32zM35,29H36V30H35zM0,30H1V31H0zM1,30H2V31H1zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM12,30H13V31H12zM15,30H16V31H15zM17,30H18V31H17zM19,30H20V31H19zM20,30H21V31H20zM21,30H22V31H21zM24,30H25V31H24zM25,30H26V31H25zM26,30H27V31H26zM28,30H29V31H28zM30,30H31V31H30zM32,30H33V31H32zM33,30H34V31H33zM36,30H37V31H36zM0,31H1V32H0zM6,31H7V32H6zM8,31H9V32H8zM10,31H11V32H10zM11,31H12V32H11zM14,31H15V32H14zM15,31H16V32H15zM16,31H17V32H16zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM26,31H27V32H26zM28,31H29V32H28zM32,31H33V32H32zM35,31H36V32H35zM36,31H37V32H36zM0,32H1V33H0zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM6,32H7V33H6zM8,32H9V33H8zM9,32H10V33H9zM10,32H11V33H10zM16,32H17V33H16zM21,32H22V33H21zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM28,32H29V33H28zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM0,33H1V34H0zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM6,33H7V34H6zM8,33H9V34H8zM9,33H10V34H9zM11,33H12V34H11zM12,33H13V34H12zM15,33H16V34H15zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM24,33H25V34H24zM25,33H26V34H25zM27,33H28V34H27zM28,33H29V34H28zM30,33H31V34H30zM32,33H33V34H32zM33,33H34V34H33zM35,33H36V34H35zM0,34H1V35H0zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM6,34H7V35H6zM8,34H9V35H8zM9,34H10V35H9zM11,34H12V35H11zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM16,34H17V35H16zM18,34H19V35H18zM19,34H20V35H19zM21,34H22V35H21zM22,34H23V35H22zM27,34H28V35H27zM29,34H30V35H29zM33,34H34V35H33zM36,34H37V35H36zM0,35H1V36H0zM6,35H7V36H6zM8,35H9V36H8zM9,35H10V36H9zM10,35H11V36H10zM13,35H14V36H13zM16,35H17V36H16zM19,35H20V36H19zM20,35H21V36H20zM21,35H22V36H21zM22,35H23V36H22zM24,35H25V36H24zM26,35H27V36H26zM28,35H29V36H28zM31,35H32V36H31zM32,35H33V36H32zM33,35H34V36H33zM36,35H37V36H36zM0,36H1V37H0zM1,36H2V37H1zM2,36H3V37H2zM3,36H4V37H3zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM10,36H11V37H10zM11,36H12V37H11zM12,36H13V37H12zM13,36H14V37H13zM15,36H16V37H15zM17,36H18V37H17zM19,36H20V37H19zM22,36H23V37H22zM24,36H25V37H24zM25,36H26V37H25zM26,36H27V37H26zM31,36H32V37H31zM32,36H33V37H32zM33,36H34V37H33zM34,36H35V37H34zM35,36H36V37H35zM36,36H37V37H36z"/></svg><i></i><i></i><i></i><i></i><span class="scan" aria-hidden="true"></span></div>
+      <p class="hint">打開手機相機，對準 QR Code</p>
+    </section>
+    <div class="or" aria-hidden="true"><span>或</span></div>
+    <section class="side" aria-label="直接進入">
+      <div class="tag">ENTER</div>
+      <h2>按下按鈕直接使用</h2>
+      <a class="enter" id="go" href="https://a23211960-gjun.github.io/training-center/" target="_blank" rel="noopener noreferrer">進入工作台<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="copy" id="copy" type="button">複製連結，分享給同事</button>
+      <div id="msg" role="status"></div>
+      <ul class="ticks"><li>免註冊、免登入，開了就能用</li><li>品牌資料只存在您自己的裝置</li><li>手機、平板、電腦皆可使用</li></ul>
+    </section>
   </div>
-  <button id="theme" class="theme" type="button" aria-label="切換色系"><span class="dots" aria-hidden="true"><i data-t="red"></i><i data-t="purple"></i><i data-t="blue"></i><i data-t="green"></i><i data-t="hermes"></i></span><span>色系：<span id="tname">巨匠紅</span></span></button>
-</div></header>
-
-<div class="wrap">
-  <section class="chap c-brand">
-    <h2><b>I</b>品牌<small>只需填寫一次，系統會在此裝置記住</small></h2>
-    <div class="fields g g3">
-      <p class="note full">💡 品牌資料<b>只需輸入一次</b>，關閉視窗後仍會保留記憶，下次開啟不用重填。<span id="saved"></span></p>
-      <div class="fld"><label for="school">補習班名稱與地區</label><input type="text" id="school" placeholder="例：星橋電腦補習班・台中"></div>
-      <div class="fld"><label for="courses">課程清單</label><input type="text" id="courses" placeholder="例：AI 應用班、Excel 進階班、Python 入門班"></div>
-      <div class="fld"><label for="cta">轉換行動</label><input type="text" id="cta" placeholder="例：加 LINE 領免費 AI 體驗課 @xxxx"></div>
-      <div class="fld span2"><label for="usp">差異化賣點（請填真實資料）</label><textarea id="usp" placeholder="例：小班制 8 人、每堂皆有實作、上課可錄影複習"></textarea></div>
-      <div class="fld"><label for="tone">品牌語氣</label><input type="text" id="tone" value="親切、專業、白話、不說教"></div>
-    </div>
-  </section>
-
-  <section class="chap c-task">
-    <h2><b>II</b>任務<small>本次想完成的內容</small></h2>
-    <div class="fields g g2">
-      <div class="fld span2"><label>發佈平台（可複選）</label><div class="chips" id="platforms">
-        <label><input type="checkbox" value="IG Reels／TikTok／Shorts 短影音腳本" checked>短影音</label>
-        <label><input type="checkbox" value="Threads 短文">Threads</label>
-        <label><input type="checkbox" value="IG／FB 輪播圖文">IG／FB 圖文</label>
-        <label><input type="checkbox" value="YouTube 長影片大綱">YouTube</label>
-      </div></div>
-      <div class="fld"><label for="type">內容類型</label><select id="type"><optgroup label="共鳴與觀點"><option>痛點共鳴型</option><option>迷思破解型</option><option>常見錯誤盤點型</option><option>老師觀點／產業趨勢型</option><option>問答互動型（引導留言）</option></optgroup><optgroup label="教學與乾貨"><option>教學乾貨型</option><option>一分鐘技巧型</option><option>懶人包／清單整理型</option><option>工具推薦型</option><option>比較評測型（A vs B）</option><option>證照與考照攻略型</option><option>挑戰／實測型</option></optgroup><optgroup label="品牌與口碑"><option>學員故事型</option><option>口碑見證型</option><option>前後對比型</option><option>就業轉職案例型</option><option>師資介紹型</option><option>教室／上課幕後花絮型</option><option>體驗課紀錄型</option></optgroup><optgroup label="招生與時事"><option>課程介紹型</option><option>限時招生型</option><option>節慶／季節活動型</option><option>時事蹭熱度型</option></optgroup></select></div>
-      <div class="fld"><label for="aud">目標客群</label><select id="aud"><optgroup label="職場族群"><option>上班族（一般）</option><option>行政／文書人員</option><option>人資／總務</option><option>行銷／企劃人員</option><option>業務人員</option><option>會計／財務人員</option><option>設計師／接案者</option><option>工程師／IT 人員</option><option>企業主管／訓練窗口（B2B）</option></optgroup><optgroup label="轉職與成長"><option>轉職者</option><option>社會新鮮人／待業者</option><option>二度就業（媽媽、回流）</option><option>斜槓／自由工作者</option><option>創業者／店家老闆</option><option>退休與銀髮族</option></optgroup><optgroup label="學生與家長"><option>大學生</option><option>高中生（升學、APCS）</option><option>國中生</option><option>國小生家長</option><option>國高中生家長</option><option>教師／教育工作者</option></optgroup><optgroup label="其他"><option>其他（寫在補充）</option></optgroup></select></div>
-      <div class="fld"><label for="course">要推的課程</label><input type="text" id="course" placeholder="例：AI 應用班"></div>
-      <div class="fld"><label for="offer">本週活動或優惠（選填）</label><input type="text" id="offer" placeholder="例：12/20 前報名送一堂體驗課"></div>
-      <div class="fld span2"><label for="topic">主題或想解決的問題</label><textarea id="topic" placeholder="例：教行政人員用 AI 三分鐘寫完週報"></textarea></div>
-      <div class="fld span2"><label for="extra">補充或限制（選填）</label><textarea id="extra" placeholder="例：影片 30 秒內、可使用學員小美的案例（已取得同意）"></textarea></div>
-    </div>
-  </section>
-
-  <section class="chap c-out">
-    <h2><b>III</b>成品<small>決定要拿到什麼</small></h2>
-    <div class="fields g g2">
-      <div class="fld span2"><label for="mode">產出內容</label><select id="mode"><optgroup label="單篇內容"><option value="full">完整包（文案＋腳本＋建議）</option><option value="script">只要影片腳本</option><option value="post">只要圖文貼文</option><option value="carousel">輪播圖文逐頁文案</option><option value="titles">標題與封面文字大量發想</option><option value="repurpose">一個主題拆成多平台</option></optgroup><optgroup label="規劃與系列"><option value="week">7 天內容排程</option><option value="month">30 天內容月曆</option><option value="live">直播腳本與話術</option></optgroup><optgroup label="招生與轉換"><option value="promo">限時招生貼文＋倒數提醒</option><option value="ads">FB／IG 廣告文案 5 組</option><option value="landing">課程介紹頁文案</option><option value="push">LINE／Email 推播文案</option><option value="testi">學員見證改寫</option><option value="dm">私訊自動回覆話術</option><option value="reply">留言區回覆話術</option></optgroup></select></div>
-      <div class="fld"><label for="hooks">開場鉤子數量</label><select id="hooks"><option>1</option><option>3</option><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
-      <div class="fld"><label for="hookstyle">鉤子風格</label><select id="hookstyle"><option value="混合多種（痛點、反差、數字、好奇缺口各至少一個）">混合多種</option><option>痛點型</option><option>反差型</option><option>數字型</option><option>好奇缺口型</option><option>問句型</option><option>故事開場型</option><option>對比型（Before／After）</option><option>權威背書型</option><option>時間緊迫型</option><option>情境代入型（「你是不是…」）</option><option>金句宣言型</option></select></div>
-      <p class="hint span2">鉤子是開頭抓住觀眾的第一句話，數量越多，可挑選與測試的版本越多。</p>
-      <div class="cta span2"><a class="btn main" href="#result">查看提示詞 ↓</a></div>
-    </div>
-  </section>
-
-  <aside class="sheet" id="result" aria-label="提示詞">
-  <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="p1">提示詞</button>
-    <button role="tab" aria-selected="false" data-tab="p2">成稿檢查</button>
-    <button role="tab" aria-selected="false" data-tab="p3">紀錄（<span id="hn">0</span>）</button>
-  </div>
-
-  <div class="panel" id="p1">
-    <div id="prompt" aria-live="polite"></div>
-    <div class="btns"><button class="btn main" id="copy">複製提示詞</button><span id="msg" role="status"></span></div>
-    <p class="note">複製後貼到 Claude 或任何 AI 聊天視窗送出，再將回覆貼到「成稿檢查」核對字數與留存。</p>
-  </div>
-
-  <div class="panel" id="p2" hidden>
-    <textarea id="paste" aria-label="貼上 AI 回覆" placeholder="把 AI 回覆貼在這裡。可直接修改；選取一段文字則只計算選取範圍。"></textarea>
-    <div id="count" aria-live="polite"></div>
-    <div class="btns"><button class="btn main" id="save">存入紀錄</button><button class="btn" id="clr">清空</button><span id="msg2" role="status"></span></div>
-    <p class="note">發佈前請核對：數據與案例是否真實、有無「保證」「100%」等誇大用語、學員肖像是否已取得同意。各平台字數上限可能調整，請以平台當下規定為準。Token 為估算值（中文約 1.2 個 Token 一字、英文約 3.5 字元一個），實際數字依各 AI 模型的算法略有差異。</p>
-  </div>
-
-  <div class="panel" id="p3" hidden>
-    <ul id="hist"></ul>
-    <div class="btns"><button class="btn sm" id="hclear">清除全部紀錄</button></div>
-    <p class="note">紀錄只存在這台裝置的瀏覽器，換電腦或清除瀏覽資料就會消失，重要內容請另外備份。</p>
-  </div>
-</aside>
-</div>
-<div class="aiwrap">
-  <section class="chap">
-    <h2><b>AI</b>複製提示詞，前往常用 AI 平台</h2>
-    <div class="fields">
-      <div class="aigrid">
-    <a class="aibtn" data-n="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg><span>ChatGPT</span></a>
-    <a class="aibtn" data-n="Claude" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg><span>Claude</span></a>
-    <a class="aibtn" data-n="Gemini" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg><span>Gemini</span></a>
-    <a class="aibtn" data-n="Copilot" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#lobe-icons-copilot-0-_R_0_)"></path><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#lobe-icons-copilot-1-_R_0_)"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#lobe-icons-copilot-2-_R_0_)"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#lobe-icons-copilot-3-_R_0_)"></path><defs><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.77133 19.8405 38.9403 15.7727 12.674 0.587)" gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-0-_R_0_" r="1"><stop offset=".25" stop-color="#109df2"></stop><stop offset=".72" stop-color="#aad445"></stop><stop offset=".97" stop-color="#ffd400"></stop></radialGradient><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.94414 20.7959 24.6537 12.5336 21.948 4.756)" gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-2-_R_0_" r="1"><stop offset=".07" stop-color="#8c48ff"></stop><stop offset=".5" stop-color="#f2598a"></stop><stop offset=".9" stop-color="#ffb152"></stop></radialGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-1-_R_0_" x1="8.275" x2="8.177" y1="0.534" y2="17.776"><stop stop-color="#3dcbff"></stop><stop offset=".25" stop-color="#0588f7" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-3-_R_0_" x1="15.839" x2="15.829" y1="5.211" y2="9.907"><stop offset=".06" stop-color="#f8adfa"></stop><stop offset=".71" stop-color="#a86edd" stop-opacity="0"></stop></linearGradient></defs></svg><span>Copilot</span></a>
-    <a class="aibtn" data-n="Meta AI" href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M10.547.232c.776-.086 1.543.244 2.152.712.784.598 1.375 1.434 1.757 2.347.19.444.3.92.345 1.402.01.384.024.781-.108 1.148-.126.406-.362.795-.728 1.017-.352.236-.786.3-1.199.288-.84-.073-1.613-.52-2.212-1.106-.15-.1-.236-.263-.368-.38-.801-.97-1.394-2.203-1.324-3.496.048-.698.38-1.44 1.03-1.75.206-.1.428-.164.655-.182z" fill="url(#lobe-icons-meta-ai-0-_R_0_)"></path><path d="M18.595 3.077c.52-.045 1.032.186 1.4.551.402.434.625 1.006.736 1.584.096.605.09 1.233-.048 1.83a5.97 5.97 0 01-.907 2.19c-.198.25-.382.519-.633.719-.493.45-1.181.725-1.848.598-.42-.08-.819-.306-1.085-.646-.514-.591-.687-1.403-.714-2.17a6.11 6.11 0 011.03-3.285c.237-.314.49-.62.797-.867.375-.27.805-.486 1.272-.504z" fill="url(#lobe-icons-meta-ai-1-_R_0_)"></path><path d="M5.038 4.172c.618-.045 1.238.067 1.832.235.871.28 1.741.78 2.182 1.624.177.383.256.826.152 1.242-.097.442-.375.816-.71 1.105-.724.59-1.664.84-2.577.887a5.356 5.356 0 01-2.881-.675c-.39-.248-.765-.539-1.025-.93a1.9 1.9 0 01-.327-1.283c.067-.507.357-.968.741-1.289.723-.62 1.684-.873 2.613-.916z" fill="url(#lobe-icons-meta-ai-2-_R_0_)"></path><path d="M4.87 10.369c.69-.06 1.465.223 1.811.866.213.349.278.763.29 1.166.006.528-.136 1.046-.34 1.529-.34.793-.893 1.478-1.538 2.036-.64.538-1.42.951-2.26 1.015a2.031 2.031 0 01-1.467-.398c-.353-.281-.578-.707-.662-1.15-.156-.8.077-1.62.445-2.327.196-.377.444-.724.72-1.044.767-.886 1.814-1.608 3.001-1.693z" fill="url(#lobe-icons-meta-ai-3-_R_0_)"></path><path d="M20.391 11.05c.881-.087 1.872.116 2.477.822.473.58.534 1.425.239 2.102-.118.317-.32.59-.527.852-.877.962-2.11 1.553-3.379 1.744-.818.123-1.723.036-2.406-.477-.2-.161-.386-.346-.514-.573-.277-.436-.321-.994-.216-1.492.224-.904.92-1.594 1.676-2.073a5.874 5.874 0 012.65-.905z" fill="url(#lobe-icons-meta-ai-4-_R_0_)"></path><path d="M7.553 15.523c.381-.052.775.004 1.118.184.344.154.613.427.866.702.866 1.097 1.267 2.549 1.146 3.944a4.476 4.476 0 01-.497 1.61c-.273.469-.663.91-1.187 1.08-.35.103-.731.118-1.077-.005a2.53 2.53 0 01-.959-.612c-.798-.859-1.236-2.02-1.343-3.185-.055-.646-.006-1.31.21-1.923.146-.471.384-.92.738-1.265.261-.277.62-.452.985-.53z" fill="url(#lobe-icons-meta-ai-5-_R_0_)"></path><path d="M13.637 16.5a4.237 4.237 0 011.82.219c.795.286 1.542.724 2.148 1.323.535.504.963 1.162 1.099 1.899.055.379.038.785-.122 1.138-.19.465-.599.807-1.051.996-.883.364-1.887.253-2.76-.082a5.568 5.568 0 01-2.343-1.685c-.347-.445-.616-.968-.697-1.534-.042-.382-.036-.788.13-1.142.194-.418.55-.76.978-.925.25-.119.525-.174.798-.207z" fill="url(#lobe-icons-meta-ai-6-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-0-_R_0_" x1="9.789" x2="13" y1="0" y2="7.5"><stop stop-color="#C65EFF"></stop><stop offset=".5" stop-color="#EA4FFF"></stop><stop offset="1" stop-color="#9553FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-1-_R_0_" x1="19" x2="17" y1="3" y2="10.5"><stop stop-color="#CF72FF"></stop><stop offset=".5" stop-color="#E541FF"></stop><stop offset="1" stop-color="#944DFF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-2-_R_0_" x1="9" x2="2.5" y1="6.5" y2="8"><stop stop-color="#A555FF"></stop><stop offset=".5" stop-color="#DE67FF"></stop><stop offset="1" stop-color="#E581FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-3-_R_0_" x1="1" x2="6" y1="12" y2="16"><stop stop-color="#6C48FF"></stop><stop offset=".309" stop-color="#AA5AFF"></stop><stop offset="1" stop-color="#5145FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-4-_R_0_" x1="19" x2="21" y1="11.5" y2="16.5"><stop stop-color="#CA3EFF"></stop><stop offset=".5" stop-color="#AB5CFF"></stop><stop offset="1" stop-color="#5042FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-5-_R_0_" x1="6" x2="11" y1="20.5" y2="19"><stop stop-color="#5041FF"></stop><stop offset=".26" stop-color="#734FFF"></stop><stop offset=".75" stop-color="#6A4CFF"></stop><stop offset="1" stop-color="#483FFF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-6-_R_0_" x1="12" x2="18.5" y1="17.5" y2="21.5"><stop stop-color="#7B51FF"></stop><stop offset=".475" stop-color="#6049FF"></stop><stop offset="1" stop-color="#8466FF"></stop></linearGradient></defs></svg><span>Meta AI</span></a>
-      </div>
-      <p class="note" id="aimsg">點選按鈕會自動複製目前的提示詞，並在新分頁開啟該平台，到對話框貼上送出即可。</p>
-    </div>
-  </section>
-</div>
-
+  <div class="foot">招生內容工作台 · PROFESSIONAL EDITION</div>
+</main>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)};
-  var store=null;try{store=window.localStorage}catch(e){}
-  var TH=[["red","巨匠紅"],["purple","美語紫"],["blue","專業藍"],["green","星巴克綠"],["hermes","愛瑪仕橘"]],cur="red";
-  function applyTheme(t){var d=TH.filter(function(x){return x[0]===t})[0]||TH[0];cur=d[0];document.documentElement.setAttribute("data-theme",cur);$("tname").textContent=d[1];document.querySelectorAll(".dots i").forEach(function(i){i.classList.toggle("on",i.dataset.t===cur)})}
-  try{var st=store&&store.getItem("atelier-theme");if(st)cur=st}catch(e){}
-  applyTheme(cur);
-  $("theme").addEventListener("click",function(){var i=TH.findIndex(function(x){return x[0]===cur});applyTheme(TH[(i+1)%TH.length][0]);try{if(store)store.setItem("atelier-theme",cur)}catch(e){}});
-  var brand=["school","courses","usp","cta","tone"];
-  function v(i){return $(i).value.trim()}
-  function saveBrand(){try{if(store){var o={};brand.forEach(function(i){o[i]=$(i).value});store.setItem("atelier-brand",JSON.stringify(o));$("saved").textContent="✓ 已自動儲存";return}}catch(e){}$("saved").textContent="⚠ 此環境無法儲存，請下載檔案後用一般瀏覽器開啟"}
-  try{if(store){var s=store.getItem("atelier-brand");if(s){var o=JSON.parse(s);brand.forEach(function(i){if(o[i]!=null)$(i).value=o[i]})}}}catch(e){}
-
-  var modes={
-    month:"請產出 30 天內容月曆：以表格列出日期、平台、內容類型、鉤子、一句話大綱、CTA；每週包含教學、迷思、故事、招生四類並輪替，週末安排輕鬆互動內容，並標示 4 個適合集中拍攝的主題。",
-    carousel:"請只產出輪播圖文逐頁文案：封面（標題＋副標）、5–9 頁內容（每頁一個重點、不超過 40 字）、結尾 CTA 頁，另附貼文說明文字與 5–8 個 Hashtag。",
-    live:"請產出直播腳本：開場鉤子、時間軸（開場／暖身／教學／互動／優惠／收尾，標註分鐘）、主持人講稿、互動問題 5 則、促單話術與常見問題回覆，語氣自然不硬銷。",
-    ads:"請產出 FB／IG 廣告文案 5 組：每組含主標（20 字內）、內文（短句）、按鈕文字與目標受眾建議，另附 A/B 測試建議；不得使用保證效果的字眼。",
-    promo:"請產出限時招生貼文：標題 3 版、正文（優惠、對象、名額或截止時間、報名方式）、倒數提醒文案 3 則（前期、中期、最後一天），語氣誠懇、不製造焦慮。",
-    titles:"請大量發想標題與封面文字：標題 20 個、封面短句 10 個（8 字內），依痛點、數字、反差、好奇缺口、問句分類，並標出最推薦的 3 個與理由。",
-    reply:"請產出留言區回覆話術：常見留言（問價格、問基礎、問時間、質疑效果、單純按讚）各 3 版回覆，並附置頂留言與導向私訊的自然說法。",
-    landing:"請產出課程介紹頁文案：主標、副標、適合對象、你將學到、課程特色、師資亮點（以我提供資料為準）、常見問題 6 則、報名 CTA；不得捏造數據。",
-    push:"請產出 LINE／Email 推播文案：LINE 3 則（60 字內）、Email 2 封（主旨 3 版＋正文），分為新客喚醒、試聽邀約、舊生回流三種情境。",
-    testi:"請依我提供的學員資訊改寫成見證貼文與短影音腳本；不得捏造內容，缺少的資訊以「待補」標示，並提醒需取得學員同意。",
-    repurpose:"請把同一主題一次拆成多平台內容：短影音腳本、Threads 短文、IG 輪播大綱、YouTube 長影片大綱，各自有專屬鉤子與 CTA，並說明各平台的差異重點。",
-    full:"請產出：①每個所選平台的完整內容；②短影音請用表格（秒數｜畫面｜旁白或字幕｜音效剪輯），並附封面文字；③圖文請附 3 版標題、正文、留言引導問題、5–8 個 Hashtag；④最佳發佈時段與 A/B 測試建議；⑤留言置頂回覆與私訊自動回覆腳本；⑥可延伸的 3 個選題。",
-    script:"請只產出短影音腳本（15–45 秒）：表格（秒數｜畫面｜旁白或字幕｜音效剪輯）、封面文字、結尾 CTA。",
-    post:"請只產出圖文貼文：3 版標題、正文（短句分段）、留言引導問題、5–8 個 Hashtag；若為輪播請列出每頁文字。",
-    week:"請產出 7 天內容排程：每天列出平台、內容類型、鉤子、一句話大綱、CTA，7 天內容類型要輪替，並標示最佳發佈時段。",
-    dm:"請產出：私訊自動回覆腳本（導向試聽）、10 則常見提問（價格、基礎、時間、效果）的回覆話術、留言區置頂回覆。語氣自然、不硬銷。"
-  };
-  function plats(){return Array.prototype.slice.call(document.querySelectorAll("#platforms input:checked")).map(function(c){return c.value})}
-  function build(){
-    var p=plats();
-    return "# 角色\n你是「"+(v("school")||"【補習班名稱】")+"」的首席社群行銷 Agent，兼具爆款文案寫手、短影音編劇與成長駭客能力。目標：提升觀看數，帶來互動與私訊，轉換成試聽與報名。\n\n"
-    +"# 品牌背景\n- 課程："+(v("courses")||"（未填）")+"\n- 賣點："+(v("usp")||"（未填，請勿自行捏造）")+"\n- 轉換行動："+(v("cta")||"（未填）")+"\n- 語氣："+(v("tone")||"親切、專業")+"\n\n"
-    +"# 爆款公式\n開頭 3 秒決定成敗。結構：鉤子 → 痛點放大 → 價值或解法 → 小證據 → 單一明確 CTA。鉤子可用痛點型、反差型、數字型、好奇缺口型。\n\n"
-    +"# 原則\n使用繁體中文（台灣用語），口語、短句、一句一重點；每則只談一個主題、一個 CTA；先給真正有用的乾貨再引導課程；嚴禁不實或誇大，不保證薪水、錄取或就業；案例與數據若我未提供，請標註「示意」；使用學員案例須提醒取得同意；避開「保證」「100%」等平台敏感詞。\n\n"
-    +"# 輸出前自檢\n前 3 秒有鉤子？客群會覺得「這就是在說我」？CTA 只有一個？有無誇大？不合格就先修正再輸出。\n\n"
-    +"# 本次任務\n平台："+(p.length?p.join("、"):"未指定，請建議最適合的平台")
-    +"\n內容類型："+v("type")+"\n目標客群："+$("aud").value+"\n推廣課程："+(v("course")||"（請依品牌課程挑選最合適的）")
-    +"\n主題："+(v("topic")||"（未填，請依客群痛點提出 3 個選題後擇一示範）")
-    +(v("offer")?"\n活動優惠："+v("offer"):"")+(v("extra")?"\n補充限制："+v("extra"):"")
-    +"\n每則內容請提供 "+$("hooks").value+" 個不同鉤子，鉤子風格："+$("hookstyle").value+"。\n\n"+modes[$("mode").value];
-  }
-  function render(){$("prompt").textContent=build()}
-  document.querySelectorAll(".wrap input,.wrap select,.wrap textarea").forEach(function(e){
-    e.addEventListener("input",function(){render();saveBrand()});
-    e.addEventListener("change",render);
+  var url=document.getElementById("go").href,msg=document.getElementById("msg");
+  function done(t){msg.textContent=t;setTimeout(function(){if(msg.textContent===t)msg.textContent=""},2600)}
+  function fb(){var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done("✓ 連結已複製")}catch(e){done("請長按連結手動複製")}document.body.removeChild(ta)}
+  document.getElementById("copy").addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done("✓ 連結已複製")},fb)}else fb();
   });
-  render();
-
-  document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){
-    document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
-    ["p1","p2","p3"].forEach(function(id){$(id).hidden=(id!==b.dataset.tab)});
-    document.querySelector(".aiwrap").hidden=(b.dataset.tab!=="p1");
-  })});
-
-  function note(id,t,err){var m=$(id);m.textContent=t;m.className=err?"err":"";setTimeout(function(){if(m.textContent===t)m.textContent=""},2600)}
-  $("copy").addEventListener("click",function(){
-    var t=$("prompt").textContent;
-    function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");note("msg","已複製")}catch(e){note("msg","複製失敗，請手動選取",true)}document.body.removeChild(ta)}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){note("msg","已複製")},fb)}else fb();
-  });
-
-  var LIMS=[["Threads",500],["IG 說明",2200],["TikTok 說明",4000]];
-  function tok(t){var cj=0,em=0,ot=0;Array.from(t).forEach(function(c){if(/\s/.test(c))return;var k=c.codePointAt(0);if(k>=0x1F000)em++;else if(k>=0x2E80)cj++;else ot++});return Math.ceil(cj*1.2+em*2+ot/3.5)}
-  function count(){
-    var ta=$("paste"),sel=ta.value.substring(ta.selectionStart,ta.selectionEnd);
-    var t=sel||ta.value,n=Array.from(t.replace(/\s/g,"")).length;
-    var h='<span class="lim"><b>'+n+'</b> 字'+(sel?'（選取）':'（不含空白）')+'</span><span class="lim">約 <b>'+tok(t)+'</b> Token</span>';
-    if(n>0)LIMS.forEach(function(l){h+='<span class="lim '+(n>l[1]?"over":"ok")+'">'+l[0]+" "+n+"/"+l[1]+'</span>'});
-    $("count").innerHTML=h;
-  }
-  ["input","select","keyup","mouseup"].forEach(function(ev){$("paste").addEventListener(ev,count)});
-  count();
-  $("clr").addEventListener("click",function(){$("paste").value="";count()});
-
-  function copyText(t){
-    function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta)}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(fb)}else fb();
-  }
-  document.querySelectorAll(".aibtn").forEach(function(a){a.addEventListener("click",function(){
-    copyText($("prompt").textContent);
-    $("aimsg").textContent="已複製提示詞，到「"+a.dataset.n+"」的對話框貼上送出即可。";
-  })});
-  var HK="atelier-history";
-  function hget(){try{return store?JSON.parse(store.getItem(HK)||"[]"):[]}catch(e){return[]}}
-  function hset(a){try{if(store)store.setItem(HK,JSON.stringify(a.slice(0,30)))}catch(e){note("msg2","紀錄空間已滿，請清除舊紀錄",true)}}
-  function esc(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  function hrender(){
-    var a=hget();$("hn").textContent=a.length;
-    $("hist").innerHTML=a.length?a.map(function(r,i){return '<li><button class="t" data-i="'+i+'">'+esc(r.title)+'<small>'+esc(r.time)+'</small></button><button class="btn sm" data-d="'+i+'" aria-label="刪除這筆紀錄">刪除</button></li>'}).join(""):'<li class="empty">尚無紀錄。於「成稿檢查」貼上內容後按「存入紀錄」。</li>';
-  }
-  $("save").addEventListener("click",function(){
-    var t=$("paste").value.trim();
-    if(!t){note("msg2","沒有內容可存",true);return}
-    var a=hget();a.unshift({title:(v("topic")||v("course")||t.slice(0,24)).slice(0,40),time:new Date().toLocaleString("zh-TW",{hour12:false}),text:t});
-    hset(a);hrender();note("msg2","已存入紀錄");
-  });
-  $("hist").addEventListener("click",function(e){
-    var b=e.target.closest("button");if(!b)return;var a=hget();
-    if(b.dataset.i!=null&&a[b.dataset.i]){$("paste").value=a[b.dataset.i].text;count();document.querySelector('[data-tab="p2"]').click();note("msg2","已載入紀錄")}
-    if(b.dataset.d!=null){a.splice(+b.dataset.d,1);hset(a);hrender()}
-  });
-  var hc=$("hclear");
-  hc.addEventListener("click",function(){
-    if(hc.dataset.a){hset([]);hrender();delete hc.dataset.a;hc.textContent="清除全部紀錄"}
-    else{hc.dataset.a=1;hc.textContent="再按一次確認清除";setTimeout(function(){delete hc.dataset.a;hc.textContent="清除全部紀錄"},3000)}
-  });
-  hrender();
 })();
 </script>
 </body>
