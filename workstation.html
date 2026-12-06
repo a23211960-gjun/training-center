@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>招生內容工作台｜Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root,[data-skin="red"]{--pri:#d8232a;--pri-d:#a8141b;--pri-t:#c01a21;--on-pri:#fff;--field:#fff6f8;--tint:#fdeceb;--bg:#f5f1f0;--card:#fff;--line:#e6dbd9;--ink:#241b1c;--muted:#6f6263;--ok:#2a5fa8;--bad:#c01a21;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+[data-skin="blue"]{--field:#edf3fd;--pri:#0f52ba;--pri-d:#0b3d8f;--pri-t:#0d47a1;--tint:#e8effb;--bg:#eef2f8;--line:#d8e0ee;--ink:#17202e;--muted:#5d6a80;--bad:#c01a21}
+[data-skin="purple"]{--field:#f5effb;--pri:#6f3fa8;--pri-d:#532d82;--pri-t:#5e3593;--tint:#f1ebf9;--bg:#f3f0f6;--line:#e0d9ea;--ink:#211a2c;--muted:#6b6379;--bad:#c01a21}
+[data-skin="green"]{--field:#f3faf6;--pri:#00704a;--pri-d:#00573a;--pri-t:#006241;--tint:#e6f3ed;--bg:#f1f5f2;--line:#d9e4dd;--ink:#142019;--muted:#5e6e64;--bad:#c01a21}
+[data-skin="hermes"]{--field:#fff8f2;--pri:#f37021;--pri-d:#d85a0c;--pri-t:#a8420a;--on-pri:#2b1608;--tint:#fff0e4;--bg:#faf5f0;--line:#ecded0;--ink:#2a1c12;--muted:#75665a;--bad:#c01a21}
+@media (prefers-color-scheme:dark){
+:root,[data-skin="red"]{--pri:#e03a40;--pri-d:#9d1a20;--pri-t:#ff8d92;--on-pri:#fff;--field:#261a1c;--tint:#2d1a1c;--bg:#140e0f;--card:#1d1415;--line:#372628;--ink:#f4ebea;--muted:#a99b9c;--ok:#8fb5ff;--bad:#ff8d92}
+[data-skin="blue"]{--field:#172338;--pri:#3d7be0;--pri-d:#1f4f9f;--pri-t:#8fb5ff;--tint:#16233b;--bg:#0d121b;--card:#141b28;--line:#263248;--ink:#e9eef8;--muted:#95a3bb;--bad:#ff8d92}
+[data-skin="purple"]{--field:#231a33;--pri:#8a5cc4;--pri-d:#5a3590;--pri-t:#c7a6ff;--tint:#231a33;--bg:#120e19;--card:#1a1424;--line:#31274a;--ink:#efeaf7;--muted:#a197b5;--bad:#ff8d92}
+[data-skin="green"]{--field:#14261d;--pri:#1e9a6c;--pri-d:#0b5a3f;--pri-t:#6fd6aa;--tint:#12261d;--bg:#0b130f;--card:#121c16;--line:#233629;--ink:#e8f1ec;--muted:#92a69a;--bad:#ff8d92}
+[data-skin="hermes"]{--field:#2a1c12;--pri:#ff8340;--pri-d:#e06a1d;--pri-t:#ffa06a;--on-pri:#2b1608;--tint:#2c1c10;--bg:#14100b;--card:#1d1610;--line:#3b2d20;--ink:#f5ece2;--muted:#aa9d90;--bad:#ff8d92}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px);transition:background .25s}
+.bar{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--pri-d) 0%,var(--pri) 100%);color:var(--on-pri);padding:env(safe-area-inset-top,0px) 0 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%)}
+.bar::before{content:"";position:absolute;right:-90px;top:-130px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--on-pri) 24%,transparent),color-mix(in srgb,var(--on-pri) 3%,transparent) 70%)}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 24px,color-mix(in srgb,var(--on-pri) 6%,transparent) 24px 25px);pointer-events:none}
+.ring{position:absolute;right:16%;bottom:-56px;width:160px;height:160px;border-radius:50%;border:2px solid color-mix(in srgb,var(--on-pri) 28%,transparent);z-index:0}
+.ring::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--on-pri) 30%,transparent)}
+.bar-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 24px 50px;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:3px 12px;border:1px solid color-mix(in srgb,var(--on-pri) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--on-pri) 10%,transparent);font-size:11px;letter-spacing:.26em;font-weight:700}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--on-pri)}
+.bar h1{margin:10px 0 8px;line-height:1.15;font-weight:900;white-space:nowrap}
+.bar h1 .l{display:block;font-size:clamp(13px,1.5vw,15px);font-weight:500;letter-spacing:.5em;opacity:.92;margin-bottom:4px}
+.bar h1 .b{position:relative;isolation:isolate;display:inline-block;font-size:clamp(24px,5.2vw,40px);letter-spacing:.08em}
+.bar h1 .b::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.07em;height:.15em;border-radius:4px;background:color-mix(in srgb,var(--on-pri) 32%,transparent);z-index:-1}
+.bar p{margin:0;font-size:13.5px;opacity:.92;white-space:nowrap}
+@media (max-width:560px){.bar p{white-space:normal}}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.steps span{display:flex;align-items:center;gap:9px;padding:4px 12px 4px 5px;border-radius:999px;background:color-mix(in srgb,var(--on-pri) 12%,transparent);border:1px solid color-mix(in srgb,var(--on-pri) 26%,transparent);font-size:12.5px;font-weight:500}
+.steps b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--on-pri);color:var(--pri-d);font-size:11px;font-weight:700}
+.theme{align-self:flex-start;margin-top:2px;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--on-pri) 14%,transparent);color:var(--on-pri);border:1px solid color-mix(in srgb,var(--on-pri) 55%,transparent);border-radius:999px;padding:7px 16px 7px 12px;font:700 13px var(--sans);letter-spacing:.1em;cursor:pointer;transition:background .2s}
+.theme:hover{background:color-mix(in srgb,var(--on-pri) 26%,transparent)}
+.dots{display:flex;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid color-mix(in srgb,var(--on-pri) 55%,transparent);opacity:.75}
+.dots i:nth-child(1){background:#d8232a}.dots i:nth-child(2){background:#6f3fa8}.dots i:nth-child(3){background:#0f52ba}.dots i:nth-child(4){background:#00704a}.dots i:nth-child(5){background:#f37021}
+.dots i.on{opacity:1;border-color:var(--on-pri);box-shadow:0 0 0 2px color-mix(in srgb,var(--on-pri) 35%,transparent)}
+.wrap{max-width:1180px;margin:-10px auto 0;padding:0 24px 28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.c-brand,.sheet{grid-column:1/-1}.c-task{grid-column:span 7}.c-out{grid-column:span 5}
+html{scroll-behavior:smooth}
+.g{display:grid;gap:18px 22px;padding-top:20px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.span2{grid-column:span 2}
+.full{grid-column:1/-1}
+.fields .note.full{margin:0}
+#saved{display:block;margin-top:2px;font-weight:700;color:var(--pri-t)}
+#saved:empty{display:none}
+.fld label{margin:0 0 6px}
+.chap h2 small{margin-left:auto;font-size:12.5px;font-weight:400;letter-spacing:.02em;color:var(--muted)}
+.c-out{display:flex;flex-direction:column}.c-out .fields{flex:1;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto auto 1fr}
+.c-out .cta{align-self:end}
+.c-out .hint{margin:0;font-size:12.5px;color:var(--muted)}
+a.btn{display:block;text-decoration:none;text-align:center;padding:13px 22px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:900px){.c-task,.c-out{grid-column:1/-1}.g3,.g2{grid-template-columns:1fr}.span2{grid-column:auto}.chap h2 small{display:none}.wrap{padding:20px 14px 24px}.bar-in{padding:18px 16px 44px}}
+.chap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -16px rgba(0,0,0,.25)}
+.chap h2{display:flex;align-items:center;gap:12px;margin:0;padding:14px 20px;background:var(--tint);border-bottom:1px solid var(--line);border-left:6px solid var(--pri);font-size:18px;font-weight:700;letter-spacing:.1em;color:var(--pri-t)}
+.chap h2 b{display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;background:var(--pri);color:var(--on-pri);border-radius:6px;font-size:14px;letter-spacing:0}
+.chap .sub{margin:14px 20px 0;color:var(--muted);font-size:13px}
+.fields{margin:0 20px 22px}
+@media (max-width:520px){.chap .sub{margin:12px 16px 0}.fields{margin:0 16px 20px}}
+label{display:block;margin:16px 0 5px;font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:700}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px;transition:border-color .2s,box-shadow .2s}
+::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
+textarea{resize:vertical;min-height:70px;line-height:1.65}
+input:hover,select:hover,textarea:hover{border-color:var(--pri)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+option{color:#1d2623;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{margin:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 14px;cursor:pointer;font-size:14px;letter-spacing:.04em;color:var(--ink);font-weight:500;transition:all .2s}
+.chips label:hover{border-color:var(--pri)}
+.chips input{accent-color:var(--pri)}
+.chips label:has(input:checked){border-color:var(--pri);background:var(--tint);color:var(--pri-t);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.sheet{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 36px -20px rgba(0,0,0,.35)}
+@media (max-width:900px){.sheet{position:static}}
+.tabs{display:flex;gap:4px;padding:0 12px;background:var(--pri-d)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:color-mix(in srgb,var(--on-pri) 72%,transparent);font:700 14px var(--sans);letter-spacing:.12em;padding:14px 12px 11px;cursor:pointer}
+.tabs button:hover{color:var(--on-pri)}
+.tabs button[aria-selected=true]{color:var(--on-pri);border-color:var(--on-pri);background:color-mix(in srgb,var(--on-pri) 10%,transparent)}
+.panel{padding:20px 22px 22px}
+.panel[hidden]{display:none}
+#prompt{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.85;max-height:58vh;overflow:auto;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+#paste{width:100%;min-height:230px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:14px;font:inherit;font-size:14.5px;line-height:1.8;resize:vertical}
+#paste:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{font:700 14px var(--sans);letter-spacing:.1em;padding:11px 22px;border:1px solid var(--pri);background:transparent;color:var(--pri-t);border-radius:6px;cursor:pointer;transition:all .2s}
+.btn:hover{background:var(--tint)}
+.btn.main{background:var(--pri);color:var(--on-pri)}
+.btn.main:hover{background:var(--pri-d)}
+.btn.sm{padding:6px 12px;font-size:12px}
+#msg,#msg2{font-size:13px;color:var(--ok);font-weight:500}
+#msg.err,#msg2.err{color:var(--bad)}
+#count{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:12.5px}
+.lim{border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted);background:var(--bg)}
+.lim.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.lim.over{color:var(--bad);border-color:var(--bad);font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.7;padding:10px 12px;background:var(--tint);border-left:3px solid var(--pri);border-radius:0 6px 6px 0}
+#hist{list-style:none;margin:0;padding:0;max-height:52vh;overflow:auto}
+#hist li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-bottom:8px;background:var(--bg)}
+#hist .t{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--ink);font:700 15px var(--sans);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
+#hist small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.aiwrap{max-width:1180px;margin:0 auto;padding:0 24px 48px}
+@media (max-width:900px){.aiwrap{padding:0 14px 40px}}
+.aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.aibtn{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.04em;transition:all .2s}
+.aibtn:hover{border-color:var(--pri);transform:translateY(-2px);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--pri) 55%,transparent)}
+.aibtn .ico{width:26px;height:26px;flex:none}
+.aiwrap .note{margin-top:18px}
+.foot{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.14em;padding:0 20px 40px}
+@media (max-width:900px){.c-out .fields{grid-template-columns:1fr;grid-template-rows:none}.c-out .cta{align-self:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><span class="ring" aria-hidden="true"></span><div class="bar-in">
+  <div>
+    <span class="pill"><i></i>PROFESSIONAL EDITION</span>
+    <h1><span class="b">招生內容工作台</span></h1>
+    <p>填寫品牌與任務，即時產生提示詞，複製後交給任何 AI。</p>
+    <div class="steps"><span><b>1</b>填寫品牌</span><span><b>2</b>選任務與成品</span><span><b>3</b>複製提示詞</span></div>
+  </div>
+  <button id="theme" class="theme" type="button" aria-label="切換色系"><span class="dots" aria-hidden="true"><i data-t="red"></i><i data-t="purple"></i><i data-t="blue"></i><i data-t="green"></i><i data-t="hermes"></i></span><span>色系：<span id="tname">巨匠紅</span></span></button>
+</div></header>
+
+<div class="wrap">
+  <section class="chap c-brand">
+    <h2><b>I</b>品牌<small>只需填寫一次，系統會在此裝置記住</small></h2>
+    <div class="fields g g3">
+      <p class="note full">💡 品牌資料<b>只需輸入一次</b>，關閉視窗後仍會保留記憶，下次開啟不用重填。<span id="saved"></span></p>
+      <div class="fld"><label for="school">補習班名稱與地區</label><input type="text" id="school" placeholder="例：星橋電腦補習班・台中"></div>
+      <div class="fld"><label for="courses">課程清單</label><input type="text" id="courses" placeholder="例：AI 應用班、Excel 進階班、Python 入門班"></div>
+      <div class="fld"><label for="cta">轉換行動</label><input type="text" id="cta" placeholder="例：加 LINE 領免費 AI 體驗課 @xxxx"></div>
+      <div class="fld span2"><label for="usp">差異化賣點（請填真實資料）</label><textarea id="usp" placeholder="例：小班制 8 人、每堂皆有實作、上課可錄影複習"></textarea></div>
+      <div class="fld"><label for="tone">品牌語氣</label><input type="text" id="tone" value="親切、專業、白話、不說教"></div>
+    </div>
+  </section>
+
+  <section class="chap c-task">
+    <h2><b>II</b>任務<small>本次想完成的內容</small></h2>
+    <div class="fields g g2">
+      <div class="fld span2"><label>發佈平台（可複選）</label><div class="chips" id="platforms">
+        <label><input type="checkbox" value="IG Reels／TikTok／Shorts 短影音腳本" checked>短影音</label>
+        <label><input type="checkbox" value="Threads 短文">Threads</label>
+        <label><input type="checkbox" value="IG／FB 輪播圖文">IG／FB 圖文</label>
+        <label><input type="checkbox" value="YouTube 長影片大綱">YouTube</label>
+      </div></div>
+      <div class="fld"><label for="type">內容類型</label><select id="type"><optgroup label="共鳴與觀點"><option>痛點共鳴型</option><option>迷思破解型</option><option>常見錯誤盤點型</option><option>老師觀點／產業趨勢型</option><option>問答互動型（引導留言）</option></optgroup><optgroup label="教學與乾貨"><option>教學乾貨型</option><option>一分鐘技巧型</option><option>懶人包／清單整理型</option><option>工具推薦型</option><option>比較評測型（A vs B）</option><option>證照與考照攻略型</option><option>挑戰／實測型</option></optgroup><optgroup label="品牌與口碑"><option>學員故事型</option><option>口碑見證型</option><option>前後對比型</option><option>就業轉職案例型</option><option>師資介紹型</option><option>教室／上課幕後花絮型</option><option>體驗課紀錄型</option></optgroup><optgroup label="招生與時事"><option>課程介紹型</option><option>限時招生型</option><option>節慶／季節活動型</option><option>時事蹭熱度型</option></optgroup></select></div>
+      <div class="fld"><label for="aud">目標客群</label><select id="aud"><optgroup label="職場族群"><option>上班族（一般）</option><option>行政／文書人員</option><option>人資／總務</option><option>行銷／企劃人員</option><option>業務人員</option><option>會計／財務人員</option><option>設計師／接案者</option><option>工程師／IT 人員</option><option>企業主管／訓練窗口（B2B）</option></optgroup><optgroup label="轉職與成長"><option>轉職者</option><option>社會新鮮人／待業者</option><option>二度就業（媽媽、回流）</option><option>斜槓／自由工作者</option><option>創業者／店家老闆</option><option>退休與銀髮族</option></optgroup><optgroup label="學生與家長"><option>大學生</option><option>高中生（升學、APCS）</option><option>國中生</option><option>國小生家長</option><option>國高中生家長</option><option>教師／教育工作者</option></optgroup><optgroup label="其他"><option>其他（寫在補充）</option></optgroup></select></div>
+      <div class="fld"><label for="course">要推的課程</label><input type="text" id="course" placeholder="例：AI 應用班"></div>
+      <div class="fld"><label for="offer">本週活動或優惠（選填）</label><input type="text" id="offer" placeholder="例：12/20 前報名送一堂體驗課"></div>
+      <div class="fld span2"><label for="topic">主題或想解決的問題</label><textarea id="topic" placeholder="例：教行政人員用 AI 三分鐘寫完週報"></textarea></div>
+      <div class="fld span2"><label for="extra">補充或限制（選填）</label><textarea id="extra" placeholder="例：影片 30 秒內、可使用學員小美的案例（已取得同意）"></textarea></div>
+    </div>
+  </section>
+
+  <section class="chap c-out">
+    <h2><b>III</b>成品<small>決定要拿到什麼</small></h2>
+    <div class="fields g g2">
+      <div class="fld span2"><label for="mode">產出內容</label><select id="mode"><optgroup label="單篇內容"><option value="full">完整包（文案＋腳本＋建議）</option><option value="script">只要影片腳本</option><option value="post">只要圖文貼文</option><option value="carousel">輪播圖文逐頁文案</option><option value="titles">標題與封面文字大量發想</option><option value="repurpose">一個主題拆成多平台</option></optgroup><optgroup label="規劃與系列"><option value="week">7 天內容排程</option><option value="month">30 天內容月曆</option><option value="live">直播腳本與話術</option></optgroup><optgroup label="招生與轉換"><option value="promo">限時招生貼文＋倒數提醒</option><option value="ads">FB／IG 廣告文案 5 組</option><option value="landing">課程介紹頁文案</option><option value="push">LINE／Email 推播文案</option><option value="testi">學員見證改寫</option><option value="dm">私訊自動回覆話術</option><option value="reply">留言區回覆話術</option></optgroup></select></div>
+      <div class="fld"><label for="hooks">開場鉤子數量</label><select id="hooks"><option>1</option><option>3</option><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
+      <div class="fld"><label for="hookstyle">鉤子風格</label><select id="hookstyle"><option value="混合多種（痛點、反差、數字、好奇缺口各至少一個）">混合多種</option><option>痛點型</option><option>反差型</option><option>數字型</option><option>好奇缺口型</option><option>問句型</option><option>故事開場型</option><option>對比型（Before／After）</option><option>權威背書型</option><option>時間緊迫型</option><option>情境代入型（「你是不是…」）</option><option>金句宣言型</option></select></div>
+      <p class="hint span2">鉤子是開頭抓住觀眾的第一句話，數量越多，可挑選與測試的版本越多。</p>
+      <div class="cta span2"><a class="btn main" href="#result">查看提示詞 ↓</a></div>
+    </div>
+  </section>
+
+  <aside class="sheet" id="result" aria-label="提示詞">
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="p1">提示詞</button>
+    <button role="tab" aria-selected="false" data-tab="p2">成稿檢查</button>
+    <button role="tab" aria-selected="false" data-tab="p3">紀錄（<span id="hn">0</span>）</button>
+  </div>
+
+  <div class="panel" id="p1">
+    <div id="prompt" aria-live="polite"></div>
+    <div class="btns"><button class="btn main" id="copy">複製提示詞</button><span id="msg" role="status"></span></div>
+    <p class="note">複製後貼到 Claude 或任何 AI 聊天視窗送出，再將回覆貼到「成稿檢查」核對字數與留存。</p>
+  </div>
+
+  <div class="panel" id="p2" hidden>
+    <textarea id="paste" aria-label="貼上 AI 回覆" placeholder="把 AI 回覆貼在這裡。可直接修改；選取一段文字則只計算選取範圍。"></textarea>
+    <div id="count" aria-live="polite"></div>
+    <div class="btns"><button class="btn main" id="save">存入紀錄</button><button class="btn" id="clr">清空</button><span id="msg2" role="status"></span></div>
+    <p class="note">發佈前請核對：數據與案例是否真實、有無「保證」「100%」等誇大用語、學員肖像是否已取得同意。各平台字數上限可能調整，請以平台當下規定為準。Token 為估算值（中文約 1.2 個 Token 一字、英文約 3.5 字元一個），實際數字依各 AI 模型的算法略有差異。</p>
+  </div>
+
+  <div class="panel" id="p3" hidden>
+    <ul id="hist"></ul>
+    <div class="btns"><button class="btn sm" id="hclear">清除全部紀錄</button></div>
+    <p class="note">紀錄只存在這台裝置的瀏覽器，換電腦或清除瀏覽資料就會消失，重要內容請另外備份。</p>
+  </div>
+</aside>
+</div>
+<div class="aiwrap">
+  <section class="chap">
+    <h2><b>AI</b>複製提示詞，前往常用 AI 平台</h2>
+    <div class="fields">
+      <div class="aigrid">
+    <a class="aibtn" data-n="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg><span>ChatGPT</span></a>
+    <a class="aibtn" data-n="Claude" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg><span>Claude</span></a>
+    <a class="aibtn" data-n="Gemini" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg><span>Gemini</span></a>
+    <a class="aibtn" data-n="Copilot" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#lobe-icons-copilot-0-_R_0_)"></path><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#lobe-icons-copilot-1-_R_0_)"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#lobe-icons-copilot-2-_R_0_)"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#lobe-icons-copilot-3-_R_0_)"></path><defs><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.77133 19.8405 38.9403 15.7727 12.674 0.587)" gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-0-_R_0_" r="1"><stop offset=".25" stop-color="#109df2"></stop><stop offset=".72" stop-color="#aad445"></stop><stop offset=".97" stop-color="#ffd400"></stop></radialGradient><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.94414 20.7959 24.6537 12.5336 21.948 4.756)" gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-2-_R_0_" r="1"><stop offset=".07" stop-color="#8c48ff"></stop><stop offset=".5" stop-color="#f2598a"></stop><stop offset=".9" stop-color="#ffb152"></stop></radialGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-1-_R_0_" x1="8.275" x2="8.177" y1="0.534" y2="17.776"><stop stop-color="#3dcbff"></stop><stop offset=".25" stop-color="#0588f7" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-3-_R_0_" x1="15.839" x2="15.829" y1="5.211" y2="9.907"><stop offset=".06" stop-color="#f8adfa"></stop><stop offset=".71" stop-color="#a86edd" stop-opacity="0"></stop></linearGradient></defs></svg><span>Copilot</span></a>
+    <a class="aibtn" data-n="Meta AI" href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"  viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"><path d="M10.547.232c.776-.086 1.543.244 2.152.712.784.598 1.375 1.434 1.757 2.347.19.444.3.92.345 1.402.01.384.024.781-.108 1.148-.126.406-.362.795-.728 1.017-.352.236-.786.3-1.199.288-.84-.073-1.613-.52-2.212-1.106-.15-.1-.236-.263-.368-.38-.801-.97-1.394-2.203-1.324-3.496.048-.698.38-1.44 1.03-1.75.206-.1.428-.164.655-.182z" fill="url(#lobe-icons-meta-ai-0-_R_0_)"></path><path d="M18.595 3.077c.52-.045 1.032.186 1.4.551.402.434.625 1.006.736 1.584.096.605.09 1.233-.048 1.83a5.97 5.97 0 01-.907 2.19c-.198.25-.382.519-.633.719-.493.45-1.181.725-1.848.598-.42-.08-.819-.306-1.085-.646-.514-.591-.687-1.403-.714-2.17a6.11 6.11 0 011.03-3.285c.237-.314.49-.62.797-.867.375-.27.805-.486 1.272-.504z" fill="url(#lobe-icons-meta-ai-1-_R_0_)"></path><path d="M5.038 4.172c.618-.045 1.238.067 1.832.235.871.28 1.741.78 2.182 1.624.177.383.256.826.152 1.242-.097.442-.375.816-.71 1.105-.724.59-1.664.84-2.577.887a5.356 5.356 0 01-2.881-.675c-.39-.248-.765-.539-1.025-.93a1.9 1.9 0 01-.327-1.283c.067-.507.357-.968.741-1.289.723-.62 1.684-.873 2.613-.916z" fill="url(#lobe-icons-meta-ai-2-_R_0_)"></path><path d="M4.87 10.369c.69-.06 1.465.223 1.811.866.213.349.278.763.29 1.166.006.528-.136 1.046-.34 1.529-.34.793-.893 1.478-1.538 2.036-.64.538-1.42.951-2.26 1.015a2.031 2.031 0 01-1.467-.398c-.353-.281-.578-.707-.662-1.15-.156-.8.077-1.62.445-2.327.196-.377.444-.724.72-1.044.767-.886 1.814-1.608 3.001-1.693z" fill="url(#lobe-icons-meta-ai-3-_R_0_)"></path><path d="M20.391 11.05c.881-.087 1.872.116 2.477.822.473.58.534 1.425.239 2.102-.118.317-.32.59-.527.852-.877.962-2.11 1.553-3.379 1.744-.818.123-1.723.036-2.406-.477-.2-.161-.386-.346-.514-.573-.277-.436-.321-.994-.216-1.492.224-.904.92-1.594 1.676-2.073a5.874 5.874 0 012.65-.905z" fill="url(#lobe-icons-meta-ai-4-_R_0_)"></path><path d="M7.553 15.523c.381-.052.775.004 1.118.184.344.154.613.427.866.702.866 1.097 1.267 2.549 1.146 3.944a4.476 4.476 0 01-.497 1.61c-.273.469-.663.91-1.187 1.08-.35.103-.731.118-1.077-.005a2.53 2.53 0 01-.959-.612c-.798-.859-1.236-2.02-1.343-3.185-.055-.646-.006-1.31.21-1.923.146-.471.384-.92.738-1.265.261-.277.62-.452.985-.53z" fill="url(#lobe-icons-meta-ai-5-_R_0_)"></path><path d="M13.637 16.5a4.237 4.237 0 011.82.219c.795.286 1.542.724 2.148 1.323.535.504.963 1.162 1.099 1.899.055.379.038.785-.122 1.138-.19.465-.599.807-1.051.996-.883.364-1.887.253-2.76-.082a5.568 5.568 0 01-2.343-1.685c-.347-.445-.616-.968-.697-1.534-.042-.382-.036-.788.13-1.142.194-.418.55-.76.978-.925.25-.119.525-.174.798-.207z" fill="url(#lobe-icons-meta-ai-6-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-0-_R_0_" x1="9.789" x2="13" y1="0" y2="7.5"><stop stop-color="#C65EFF"></stop><stop offset=".5" stop-color="#EA4FFF"></stop><stop offset="1" stop-color="#9553FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-1-_R_0_" x1="19" x2="17" y1="3" y2="10.5"><stop stop-color="#CF72FF"></stop><stop offset=".5" stop-color="#E541FF"></stop><stop offset="1" stop-color="#944DFF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-2-_R_0_" x1="9" x2="2.5" y1="6.5" y2="8"><stop stop-color="#A555FF"></stop><stop offset=".5" stop-color="#DE67FF"></stop><stop offset="1" stop-color="#E581FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-3-_R_0_" x1="1" x2="6" y1="12" y2="16"><stop stop-color="#6C48FF"></stop><stop offset=".309" stop-color="#AA5AFF"></stop><stop offset="1" stop-color="#5145FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-4-_R_0_" x1="19" x2="21" y1="11.5" y2="16.5"><stop stop-color="#CA3EFF"></stop><stop offset=".5" stop-color="#AB5CFF"></stop><stop offset="1" stop-color="#5042FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-5-_R_0_" x1="6" x2="11" y1="20.5" y2="19"><stop stop-color="#5041FF"></stop><stop offset=".26" stop-color="#734FFF"></stop><stop offset=".75" stop-color="#6A4CFF"></stop><stop offset="1" stop-color="#483FFF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-6-_R_0_" x1="12" x2="18.5" y1="17.5" y2="21.5"><stop stop-color="#7B51FF"></stop><stop offset=".475" stop-color="#6049FF"></stop><stop offset="1" stop-color="#8466FF"></stop></linearGradient></defs></svg><span>Meta AI</span></a>
+      </div>
+      <p class="note" id="aimsg">點選按鈕會自動複製目前的提示詞，並在新分頁開啟該平台，到對話框貼上送出即可。</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var store=null;try{store=window.localStorage}catch(e){}
+  var TH=[["red","巨匠紅"],["purple","美語紫"],["blue","專業藍"],["green","星巴克綠"],["hermes","愛瑪仕橘"]],cur="red";
+  function applyTheme(t){var d=TH.filter(function(x){return x[0]===t})[0]||TH[0];cur=d[0];document.documentElement.setAttribute("data-skin",cur);$("tname").textContent=d[1];document.querySelectorAll(".dots i").forEach(function(i){i.classList.toggle("on",i.dataset.t===cur)})}
+  try{var st=store&&store.getItem("atelier-theme");if(st)cur=st}catch(e){}
+  applyTheme(cur);
+  $("theme").addEventListener("click",function(){var i=TH.findIndex(function(x){return x[0]===cur});applyTheme(TH[(i+1)%TH.length][0]);try{if(store)store.setItem("atelier-theme",cur)}catch(e){}});
+  var brand=["school","courses","usp","cta","tone"];
+  function v(i){return $(i).value.trim()}
+  function saveBrand(){try{if(store){var o={};brand.forEach(function(i){o[i]=$(i).value});store.setItem("atelier-brand",JSON.stringify(o));$("saved").textContent="✓ 已自動儲存";return}}catch(e){}$("saved").textContent="⚠ 此環境無法儲存，請下載檔案後用一般瀏覽器開啟"}
+  try{if(store){var s=store.getItem("atelier-brand");if(s){var o=JSON.parse(s);brand.forEach(function(i){if(o[i]!=null)$(i).value=o[i]})}}}catch(e){}
+
+  var modes={
+    month:"請產出 30 天內容月曆：以表格列出日期、平台、內容類型、鉤子、一句話大綱、CTA；每週包含教學、迷思、故事、招生四類並輪替，週末安排輕鬆互動內容，並標示 4 個適合集中拍攝的主題。",
+    carousel:"請只產出輪播圖文逐頁文案：封面（標題＋副標）、5–9 頁內容（每頁一個重點、不超過 40 字）、結尾 CTA 頁，另附貼文說明文字與 5–8 個 Hashtag。",
+    live:"請產出直播腳本：開場鉤子、時間軸（開場／暖身／教學／互動／優惠／收尾，標註分鐘）、主持人講稿、互動問題 5 則、促單話術與常見問題回覆，語氣自然不硬銷。",
+    ads:"請產出 FB／IG 廣告文案 5 組：每組含主標（20 字內）、內文（短句）、按鈕文字與目標受眾建議，另附 A/B 測試建議；不得使用保證效果的字眼。",
+    promo:"請產出限時招生貼文：標題 3 版、正文（優惠、對象、名額或截止時間、報名方式）、倒數提醒文案 3 則（前期、中期、最後一天），語氣誠懇、不製造焦慮。",
+    titles:"請大量發想標題與封面文字：標題 20 個、封面短句 10 個（8 字內），依痛點、數字、反差、好奇缺口、問句分類，並標出最推薦的 3 個與理由。",
+    reply:"請產出留言區回覆話術：常見留言（問價格、問基礎、問時間、質疑效果、單純按讚）各 3 版回覆，並附置頂留言與導向私訊的自然說法。",
+    landing:"請產出課程介紹頁文案：主標、副標、適合對象、你將學到、課程特色、師資亮點（以我提供資料為準）、常見問題 6 則、報名 CTA；不得捏造數據。",
+    push:"請產出 LINE／Email 推播文案：LINE 3 則（60 字內）、Email 2 封（主旨 3 版＋正文），分為新客喚醒、試聽邀約、舊生回流三種情境。",
+    testi:"請依我提供的學員資訊改寫成見證貼文與短影音腳本；不得捏造內容，缺少的資訊以「待補」標示，並提醒需取得學員同意。",
+    repurpose:"請把同一主題一次拆成多平台內容：短影音腳本、Threads 短文、IG 輪播大綱、YouTube 長影片大綱，各自有專屬鉤子與 CTA，並說明各平台的差異重點。",
+    full:"請產出：①每個所選平台的完整內容；②短影音請用表格（秒數｜畫面｜旁白或字幕｜音效剪輯），並附封面文字；③圖文請附 3 版標題、正文、留言引導問題、5–8 個 Hashtag；④最佳發佈時段與 A/B 測試建議；⑤留言置頂回覆與私訊自動回覆腳本；⑥可延伸的 3 個選題。",
+    script:"請只產出短影音腳本（15–45 秒）：表格（秒數｜畫面｜旁白或字幕｜音效剪輯）、封面文字、結尾 CTA。",
+    post:"請只產出圖文貼文：3 版標題、正文（短句分段）、留言引導問題、5–8 個 Hashtag；若為輪播請列出每頁文字。",
+    week:"請產出 7 天內容排程：每天列出平台、內容類型、鉤子、一句話大綱、CTA，7 天內容類型要輪替，並標示最佳發佈時段。",
+    dm:"請產出：私訊自動回覆腳本（導向試聽）、10 則常見提問（價格、基礎、時間、效果）的回覆話術、留言區置頂回覆。語氣自然、不硬銷。"
+  };
+  function plats(){return Array.prototype.slice.call(document.querySelectorAll("#platforms input:checked")).map(function(c){return c.value})}
+  function build(){
+    var p=plats();
+    return "# 角色\n你是「"+(v("school")||"【補習班名稱】")+"」的首席社群行銷 Agent，兼具爆款文案寫手、短影音編劇與成長駭客能力。目標：提升觀看數，帶來互動與私訊，轉換成試聽與報名。\n\n"
+    +"# 品牌背景\n- 課程："+(v("courses")||"（未填）")+"\n- 賣點："+(v("usp")||"（未填，請勿自行捏造）")+"\n- 轉換行動："+(v("cta")||"（未填）")+"\n- 語氣："+(v("tone")||"親切、專業")+"\n\n"
+    +"# 爆款公式\n開頭 3 秒決定成敗。結構：鉤子 → 痛點放大 → 價值或解法 → 小證據 → 單一明確 CTA。鉤子可用痛點型、反差型、數字型、好奇缺口型。\n\n"
+    +"# 原則\n使用繁體中文（台灣用語），口語、短句、一句一重點；每則只談一個主題、一個 CTA；先給真正有用的乾貨再引導課程；嚴禁不實或誇大，不保證薪水、錄取或就業；案例與數據若我未提供，請標註「示意」；使用學員案例須提醒取得同意；避開「保證」「100%」等平台敏感詞。\n\n"
+    +"# 輸出前自檢\n前 3 秒有鉤子？客群會覺得「這就是在說我」？CTA 只有一個？有無誇大？不合格就先修正再輸出。\n\n"
+    +"# 本次任務\n平台："+(p.length?p.join("、"):"未指定，請建議最適合的平台")
+    +"\n內容類型："+v("type")+"\n目標客群："+$("aud").value+"\n推廣課程："+(v("course")||"（請依品牌課程挑選最合適的）")
+    +"\n主題："+(v("topic")||"（未填，請依客群痛點提出 3 個選題後擇一示範）")
+    +(v("offer")?"\n活動優惠："+v("offer"):"")+(v("extra")?"\n補充限制："+v("extra"):"")
+    +"\n每則內容請提供 "+$("hooks").value+" 個不同鉤子，鉤子風格："+$("hookstyle").value+"。\n\n"+modes[$("mode").value];
+  }
+  function render(){$("prompt").textContent=build()}
+  document.querySelectorAll(".wrap input,.wrap select,.wrap textarea").forEach(function(e){
+    e.addEventListener("input",function(){render();saveBrand()});
+    e.addEventListener("change",render);
+  });
+  render();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+    ["p1","p2","p3"].forEach(function(id){$(id).hidden=(id!==b.dataset.tab)});
+    document.querySelector(".aiwrap").hidden=(b.dataset.tab!=="p1");
+  })});
+
+  function note(id,t,err){var m=$(id);m.textContent=t;m.className=err?"err":"";setTimeout(function(){if(m.textContent===t)m.textContent=""},2600)}
+  $("copy").addEventListener("click",function(){
+    var t=$("prompt").textContent;
+    function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");note("msg","已複製")}catch(e){note("msg","複製失敗，請手動選取",true)}document.body.removeChild(ta)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){note("msg","已複製")},fb)}else fb();
+  });
+
+  var LIMS=[["Threads",500],["IG 說明",2200],["TikTok 說明",4000]];
+  function tok(t){var cj=0,em=0,ot=0;Array.from(t).forEach(function(c){if(/\s/.test(c))return;var k=c.codePointAt(0);if(k>=0x1F000)em++;else if(k>=0x2E80)cj++;else ot++});return Math.ceil(cj*1.2+em*2+ot/3.5)}
+  function count(){
+    var ta=$("paste"),sel=ta.value.substring(ta.selectionStart,ta.selectionEnd);
+    var t=sel||ta.value,n=Array.from(t.replace(/\s/g,"")).length;
+    var h='<span class="lim"><b>'+n+'</b> 字'+(sel?'（選取）':'（不含空白）')+'</span><span class="lim">約 <b>'+tok(t)+'</b> Token</span>';
+    if(n>0)LIMS.forEach(function(l){h+='<span class="lim '+(n>l[1]?"over":"ok")+'">'+l[0]+" "+n+"/"+l[1]+'</span>'});
+    $("count").innerHTML=h;
+  }
+  ["input","select","keyup","mouseup"].forEach(function(ev){$("paste").addEventListener(ev,count)});
+  count();
+  $("clr").addEventListener("click",function(){$("paste").value="";count()});
+
+  function copyText(t){
+    function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(fb)}else fb();
+  }
+  document.querySelectorAll(".aibtn").forEach(function(a){a.addEventListener("click",function(){
+    copyText($("prompt").textContent);
+    $("aimsg").textContent="已複製提示詞，到「"+a.dataset.n+"」的對話框貼上送出即可。";
+  })});
+  var HK="atelier-history";
+  function hget(){try{return store?JSON.parse(store.getItem(HK)||"[]"):[]}catch(e){return[]}}
+  function hset(a){try{if(store)store.setItem(HK,JSON.stringify(a.slice(0,30)))}catch(e){note("msg2","紀錄空間已滿，請清除舊紀錄",true)}}
+  function esc(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function hrender(){
+    var a=hget();$("hn").textContent=a.length;
+    $("hist").innerHTML=a.length?a.map(function(r,i){return '<li><button class="t" data-i="'+i+'">'+esc(r.title)+'<small>'+esc(r.time)+'</small></button><button class="btn sm" data-d="'+i+'" aria-label="刪除這筆紀錄">刪除</button></li>'}).join(""):'<li class="empty">尚無紀錄。於「成稿檢查」貼上內容後按「存入紀錄」。</li>';
+  }
+  $("save").addEventListener("click",function(){
+    var t=$("paste").value.trim();
+    if(!t){note("msg2","沒有內容可存",true);return}
+    var a=hget();a.unshift({title:(v("topic")||v("course")||t.slice(0,24)).slice(0,40),time:new Date().toLocaleString("zh-TW",{hour12:false}),text:t});
+    hset(a);hrender();note("msg2","已存入紀錄");
+  });
+  $("hist").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;var a=hget();
+    if(b.dataset.i!=null&&a[b.dataset.i]){$("paste").value=a[b.dataset.i].text;count();document.querySelector('[data-tab="p2"]').click();note("msg2","已載入紀錄")}
+    if(b.dataset.d!=null){a.splice(+b.dataset.d,1);hset(a);hrender()}
+  });
+  var hc=$("hclear");
+  hc.addEventListener("click",function(){
+    if(hc.dataset.a){hset([]);hrender();delete hc.dataset.a;hc.textContent="清除全部紀錄"}
+    else{hc.dataset.a=1;hc.textContent="再按一次確認清除";setTimeout(function(){delete hc.dataset.a;hc.textContent="清除全部紀錄"},3000)}
+  });
+  hrender();
+})();
+</script>
+</body>
+</html>
